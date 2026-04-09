@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SheBank — Women's Digital Bank Sri Lanka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ─── TOKENS ─────────────────────────────────────────────────────────────── */
+:root {
+  /* surfaces */
+  --sl:   #C6D3AC;    /* slide — sage green */
+  --sl2:  #BAC99E;    /* darker sage variant */
+  --sl3:  #D2DEAD;    /* lighter sage */
+  --bg:   #102318;    /* outer bg — deep forest */
+  --card: rgba(255,255,255,.62);
+  --card2:rgba(255,255,255,.36);
+  /* text */
+  --ink:  #0A1B10;    /* primary — near-black green */
+  --ink2: #1C3825;    /* secondary */
+  --ink3: #4A6A52;    /* muted */
+  /* brand */
+  --g:    #0E5A4F;
+  --gl:   #1D7A6A;
+  --gb:   rgba(14,90,79,.12);
+  /* legacy aliases (HTML still refs these) */
+  --gd:   #BAC99E;
+  --gx:   #C6D3AC;
+  --gm:   #0E5A4F;
+  --sage: #4A6A52;
+  --sg:   #D2DEAD;
+  --gold: #0A1B10;
+  --gol:  #1C3825;
+  --godd: #0E5A4F;
+  --w:    #0A1B10;    /* repurposed — dark text */
+  --mut:  #5A7A62;
+  /* typography */
+  --F: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --FI:'DM Serif Display', Georgia, serif;
+  --S: 'Inter', system-ui, sans-serif;
+  --E: cubic-bezier(0.16,1,0.3,1);
+  --e: cubic-bezier(0.45,0,0.55,1);
+}
+
+/* ─── RESET ──────────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100vw;height:100vh;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--S);user-select:none}
+img{display:block}
+
+/* ─── DECK — fixed 1920×1080 canvas, scaled to fit ──────────────────────── */
+.deck{
+  position:absolute;
+  width:1920px;height:1080px;
+  overflow:hidden;transform-origin:top left;
+}
+
+/* ─── SLIDE ──────────────────────────────────────────────────────────────── */
+.slide{
+  position:absolute;inset:0;display:flex;
+  opacity:0;pointer-events:none;
+  transform:translateX(76px) scale(.985);
+  transition:opacity .6s var(--E),transform .6s var(--E);
+  will-change:opacity,transform;
+}
+.slide.active{opacity:1;pointer-events:all;transform:none}
+.slide.exit{opacity:0;transform:translateX(-76px) scale(.985);transition:opacity .4s var(--e),transform .4s var(--e)}
+
+/* ─── ENTRY ANIMS ────────────────────────────────────────────────────────── */
+.slide.active .a1{animation:up .7s .04s var(--E) both}
+.slide.active .a2{animation:up .7s .10s var(--E) both}
+.slide.active .a3{animation:up .7s .17s var(--E) both}
+.slide.active .a4{animation:up .7s .24s var(--E) both}
+.slide.active .a5{animation:up .7s .31s var(--E) both}
+.slide.active .a6{animation:up .7s .38s var(--E) both}
+.slide.active .af {animation:fd .8s .08s var(--E) both}
+.slide.active .af2{animation:fd .8s .22s var(--E) both}
+.slide.active .af3{animation:fd .8s .38s var(--E) both}
+.slide.active .as1{animation:sc .8s .10s var(--E) both}
+.slide.active .as2{animation:sc .8s .22s var(--E) both}
+.slide.active .as3{animation:sc .8s .36s var(--E) both}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+@keyframes sc{from{opacity:0;transform:scale(.91) translateY(16px)}to{opacity:1;transform:none}}
+
+/* ─── PHONE ──────────────────────────────────────────────────────────────── */
+.ph{
+  border-radius:24px;overflow:hidden;flex-shrink:0;
+  box-shadow:0 24px 64px rgba(10,27,16,.22),0 0 0 1.5px rgba(10,27,16,.12);
+  aspect-ratio:9/19;
+}
+.ph img{width:100%;display:block;aspect-ratio:auto}
+
+/* ─── LABELS / BADGES ────────────────────────────────────────────────────── */
+.lbl{
+  font-size:12px;font-weight:600;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--ink3);
+  font-family:var(--S);
+}
+.badge{
+  display:inline-flex;align-items:center;
+  background:var(--ink);color:var(--sl);
+  font-size:11px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;padding:5px 14px;border-radius:20px;
+}
+.badge.o{
+  background:transparent;border:1.5px solid var(--ink);color:var(--ink);
+}
+.rule{height:1.5px;background:var(--ink);border-radius:2px;flex-shrink:0;opacity:.18}
+
+/* ─── IMAGE PLACEHOLDER ──────────────────────────────────────────────────── */
+.imgph{
+  width:100%;height:100%;min-height:80px;
+  background:rgba(198,211,172,.45);
+  border:1.5px dashed rgba(10,27,16,.2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;position:relative;overflow:hidden;
+}
+.imgph::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(-45deg,transparent,transparent 10px,rgba(10,27,16,.022) 10px,rgba(10,27,16,.022) 11px);
+  pointer-events:none;
+}
+.imgph .pic{font-size:20px;opacity:.18;color:var(--ink);position:relative;z-index:1;line-height:1}
+.imgph .pin{
+  position:relative;z-index:1;
+  font-family:'SF Mono','Courier New',monospace;font-size:10px;
+  color:rgba(10,27,16,.38);letter-spacing:.04em;text-align:center;
+  background:rgba(198,211,172,.8);padding:3px 9px;border-radius:3px;
+  border:1px solid rgba(10,27,16,.12);
+}
+
+/* ─── CARD BASE ──────────────────────────────────────────────────────────── */
+.g1,.g2{
+  background:var(--card);
+  border:1px solid rgba(10,27,16,.1);
+  border-radius:14px;
+}
+
+/* ─── BOTANICAL DECO ─────────────────────────────────────────────────────── */
+.deco-star{
+  font-size:1.3rem;color:var(--ink);opacity:.18;line-height:1;
+  display:inline-block;
+}
+.deco-rule{
+  width:100%;height:1px;
+  background:rgba(10,27,16,.12);margin:10px 0;
+}
+
+/* ─── NAV (outside scaled deck — fixed to viewport) ─────────────────────── */
+#nav{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  z-index:9999;display:flex;align-items:center;gap:12px;
+  background:rgba(10,27,16,.9);
+  border:1px solid rgba(10,27,16,.15);
+  border-radius:50px;padding:8px 18px;
+}
+.nb{
+  background:none;border:none;cursor:pointer;
+  color:var(--sl);font-size:15px;width:30px;height:30px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  transition:background .2s,transform .15s;
+}
+.nb:hover{background:rgba(198,211,172,.18);transform:scale(1.12)}
+.nb:disabled{opacity:.25;cursor:default;transform:none}
+#dots{display:flex;gap:5px;align-items:center}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(198,211,172,.3);transition:all .3s;cursor:pointer}
+.dot.on{width:16px;border-radius:3px;background:var(--sl)}
+#ctr{font-size:12px;color:rgba(198,211,172,.6);min-width:32px;text-align:center;letter-spacing:.05em}
+#pb{position:fixed;top:0;left:0;height:3px;background:var(--ink);transition:width .5s var(--E);z-index:10000}
+#fsb{
+  position:fixed;top:14px;right:16px;z-index:9999;
+  background:rgba(10,27,16,.84);
+  border:1px solid rgba(10,27,16,.2);
+  border-radius:7px;color:var(--sl);
+  font-size:12px;padding:7px 13px;cursor:pointer;
+  font-family:var(--S);transition:background .2s;
+}
+#fsb:hover{background:rgba(10,27,16,.98)}
+#hint{
+  position:fixed;bottom:68px;left:50%;transform:translateX(-50%);
+  background:rgba(10,27,16,.84);
+  border:1px solid rgba(10,27,16,.1);
+  border-radius:30px;padding:7px 18px;
+  font-size:12px;color:var(--sl);
+  z-index:9998;transition:opacity .5s;letter-spacing:.04em;white-space:nowrap;
+}
+#hint.gone{opacity:0;pointer-events:none}
+
+/* ════════════════════════════════════════════════════════════
+   ALL SLIDES — 1920×1080 · sage light base
+   ════════════════════════════════════════════════════════════ */
+.slide{background:var(--sl)}
+
+/* S1 — COVER */
+#s1{background:var(--sl)}
+#s1 .left{
+  width:52%;display:flex;flex-direction:column;justify-content:center;
+  padding:72px 52px 72px 88px;position:relative;z-index:2;
+}
+#s1 .wm{
+  font-size:13px;font-weight:600;letter-spacing:.24em;
+  color:var(--ink3);text-transform:uppercase;margin-bottom:24px;
+  font-family:var(--S);
+}
+#s1 h1{
+  font-family:var(--F);font-size:88px;
+  line-height:1.0;font-weight:800;color:var(--ink);letter-spacing:-.03em;
+}
+#s1 h1 em{font-family:var(--FI);font-style:italic;font-weight:400;color:var(--g)}
+#s1 .rl{width:52px;height:1.5px;background:var(--ink);opacity:.2;margin:28px 0}
+#s1 .sub{font-size:19px;color:var(--ink3);line-height:1.7;max-width:440px;margin-bottom:32px}
+#s1 .pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px}
+#s1 .meta{font-size:13px;color:var(--ink3);letter-spacing:.1em;opacity:.6}
+#s1 .right{position:absolute;right:0;top:0;bottom:0;width:50%;overflow:hidden;z-index:1}
+#s1 .bg-hero{
+  position:absolute;inset:0;
+  background:url('cover_bg.jpg') center top / cover no-repeat, var(--sl2);
+}
+#s1 .bg-hero::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--sl) 0%,rgba(198,211,172,.1) 35%,transparent 100%);
+}
+#s1 .phones{
+  position:absolute;z-index:3;
+  right:44px;bottom:40px;
+  display:flex;align-items:flex-end;gap:18px;
+}
+#s1 .ph-a{width:220px}
+#s1 .ph-b{width:188px;margin-bottom:28px;transform:rotate(-3deg)}
+
+/* ─── cover botanical deco ─── */
+#s1 .left::after{
+  content:'✳';position:absolute;bottom:52px;left:88px;
+  font-size:24px;color:var(--ink);opacity:.1;
+}
+
+/* S2 — THE PROBLEM */
+#s2{flex-direction:row}
+#s2 .left{
+  flex:1;display:flex;flex-direction:column;justify-content:center;
+  padding:56px 48px 48px 88px;
+}
+#s2 .top{margin-bottom:28px}
+#s2 .top h2{
+  font-family:var(--F);font-size:40px;
+  font-weight:800;color:var(--ink);margin-top:12px;
+  line-height:1.1;letter-spacing:-.02em;
+}
+#s2 .probs{display:flex;flex-direction:column;gap:0;flex:1}
+.prow{
+  display:flex;gap:22px;align-items:flex-start;
+  padding:20px 0;border-bottom:1px solid rgba(10,27,16,.08);
+}
+.prow:last-child{border-bottom:none}
+.prow .pn{
+  font-family:var(--F);font-size:32px;color:var(--ink);font-weight:700;
+  opacity:.1;line-height:1;flex-shrink:0;width:52px;
+}
+.prow .pt h3{
+  font-family:var(--F);font-size:20px;
+  color:var(--ink);font-weight:700;margin-bottom:6px;letter-spacing:-.01em;
+}
+.prow .pt p{font-size:15px;line-height:1.72;color:var(--ink3)}
+#s2 .stat-bar{
+  margin-top:24px;padding:22px 28px;
+  background:var(--ink);border-radius:12px;
+  display:flex;align-items:center;gap:28px;
+}
+#s2 .stat-bar .bn{
+  font-family:var(--F);font-size:52px;
+  color:var(--sl);font-weight:800;white-space:nowrap;letter-spacing:-.02em;
+}
+#s2 .stat-bar .bl{font-size:15px;color:rgba(198,211,172,.75);line-height:1.55}
+#s2 .stat-bar .src{font-size:12px;color:rgba(198,211,172,.42);margin-top:4px}
+#s2 .right{
+  width:36%;display:flex;align-items:center;justify-content:center;
+  padding:32px 52px 32px 20px;background:var(--sl2);
+}
+#s2 .ph-big{width:280px}
+
+/* S3 — WHY NOW */
+#s3{flex-direction:row}
+#s3 .left{flex:1;display:flex;flex-direction:column;justify-content:center;padding:56px 44px 56px 88px}
+#s3 h2{
+  font-family:var(--F);font-size:60px;
+  font-weight:800;line-height:1.0;color:var(--ink);
+  margin:12px 0 32px;letter-spacing:-.03em;
+}
+#s3 h2 em{font-family:var(--FI);font-style:italic;font-weight:400}
+#s3 .wl{display:flex;flex-direction:column;gap:12px}
+.wc{
+  background:var(--card);
+  border:1px solid rgba(10,27,16,.1);border-radius:12px;
+  padding:20px 24px;display:flex;gap:18px;align-items:flex-start;
+  border-left:4px solid var(--g);
+}
+.wc .wi{font-size:20px;color:var(--g);flex-shrink:0;margin-top:2px}
+.wc h4{
+  font-family:var(--F);font-size:18px;
+  color:var(--ink);font-weight:700;margin-bottom:6px;letter-spacing:-.01em;
+}
+.wc p{font-size:15px;line-height:1.68;color:var(--ink3)}
+#s3 .right{
+  width:38%;display:flex;align-items:center;justify-content:center;
+  padding:36px 52px 36px 12px;background:var(--sl2);
+}
+#s3 .stack{position:relative;width:280px;height:100%}
+#s3 .ph-back{position:absolute;right:-20px;top:12%;width:52%;transform:rotate(5deg);z-index:1;opacity:.5}
+#s3 .ph-front{width:68%;z-index:2;position:relative}
+
+/* S4 — THE OPPORTUNITY */
+#s4{flex-direction:row}
+#s4 .left{
+  width:54%;background:var(--sl);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:60px 52px 60px 88px;position:relative;overflow:hidden;
+}
+#s4 .left::before{
+  content:'';position:absolute;top:-80px;right:-80px;width:360px;height:360px;
+  border-radius:50%;background:radial-gradient(circle,rgba(14,90,79,.07) 0%,transparent 65%);
+  pointer-events:none;
+}
+#s4 h2{
+  font-family:var(--F);font-size:64px;
+  font-weight:800;line-height:1.0;color:var(--ink);
+  margin:12px 0 18px;letter-spacing:-.03em;
+}
+#s4 h2 em{font-family:var(--FI);font-style:italic;font-weight:400}
+#s4 .sub{font-size:17px;line-height:1.75;color:var(--ink3);max-width:460px;margin-bottom:30px}
+#s4 .stats{display:flex;flex-direction:column;gap:0}
+.ostat{padding:16px 0;border-bottom:1px solid rgba(10,27,16,.08)}
+.ostat:last-child{border-bottom:none}
+.ostat .v{
+  font-family:var(--F);font-size:56px;
+  color:var(--g);font-weight:800;line-height:1;
+  margin-bottom:4px;letter-spacing:-.03em;
+}
+.ostat .d{font-size:15px;color:var(--ink3)}
+#s4 .note{
+  margin-top:20px;background:var(--g);
+  border-radius:10px;padding:14px 18px;font-size:14px;color:rgba(198,211,172,.85);line-height:1.6;
+}
+#s4 .right{
+  flex:1;background:var(--sl2);
+  display:flex;align-items:center;justify-content:center;
+  padding:32px 52px 32px 16px;position:relative;overflow:hidden;
+}
+#s4 .ph-opp{width:300px}
+
+/* S5 — MEET ANYA */
+#s5{flex-direction:row}
+#s5 .left{flex:1;display:flex;flex-direction:column;justify-content:center;padding:56px 40px 56px 88px}
+#s5 h2{
+  font-family:var(--F);font-size:68px;
+  font-weight:800;line-height:1.0;color:var(--ink);
+  margin:12px 0;letter-spacing:-.03em;
+}
+#s5 h2 em{font-family:var(--FI);font-style:italic;font-weight:400;color:var(--g)}
+#s5 .tg{font-size:17px;color:var(--ink3);line-height:1.72;margin:14px 0 20px}
+#s5 .pills{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+#s5 .pill{
+  display:flex;align-items:center;gap:6px;
+  background:transparent;border:1.5px solid rgba(10,27,16,.2);
+  border-radius:30px;padding:7px 16px;font-size:13px;
+  color:var(--ink2);font-weight:500;
+}
+#s5 .conv{
+  background:var(--ink);border-radius:12px;padding:22px 24px;
+}
+#s5 .conv .q{
+  font-family:var(--FI);font-size:17px;color:var(--sl);
+  font-style:italic;margin-bottom:10px;
+}
+#s5 .conv .a{font-size:15px;color:rgba(198,211,172,.75);line-height:1.7}
+#s5 .right{
+  width:46%;display:flex;align-items:center;justify-content:center;
+  padding:28px 52px 28px 12px;gap:14px;background:var(--sl2);
+}
+#s5 .ph-l{width:190px;margin-top:48px;transform:rotate(-3deg);opacity:.7}
+#s5 .ph-c{width:248px}
+#s5 .ph-r{width:188px;margin-top:-36px;transform:rotate(3deg);opacity:.7}
+
+/* S6 — CORE FEATURES */
+#s6{flex-direction:column}
+#s6 .hd{
+  padding:22px 80px 18px;display:flex;align-items:baseline;gap:20px;
+  border-bottom:1px solid rgba(10,27,16,.1);flex-shrink:0;
+}
+#s6 .hd h2{
+  font-family:var(--F);font-size:34px;
+  font-weight:800;color:var(--ink);letter-spacing:-.02em;
+}
+#s6 .cards{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:16px 80px 24px;min-height:0}
+.fc{
+  background:var(--card);border:1px solid rgba(10,27,16,.1);border-radius:14px;
+  display:flex;flex-direction:column;overflow:hidden;border-top:3px solid var(--g);
+  min-height:0;
+}
+.fc .thumb{aspect-ratio:16/9;width:100%;overflow:hidden;flex-shrink:0;border-bottom:1px solid rgba(10,27,16,.07)}
+.fc .body{padding:20px 22px;display:flex;flex-direction:column;flex:1;min-height:0}
+.fc .ico{font-size:20px;color:var(--g);margin-bottom:8px}
+.fc .ft{margin-bottom:6px}
+.fc h3{
+  font-family:var(--F);font-size:22px;
+  color:var(--ink);font-weight:700;margin-bottom:12px;letter-spacing:-.01em;
+}
+.fc ul{list-style:none;flex:1}
+.fc ul li{
+  font-size:15px;color:var(--ink3);padding:7px 0;
+  display:flex;gap:9px;align-items:flex-start;
+  line-height:1.5;border-bottom:1px solid rgba(10,27,16,.06);
+}
+.fc ul li::before{content:'→';color:var(--g);font-size:13px;flex-shrink:0;margin-top:2px}
+
+/* S7 — TARGET SEGMENTS */
+#s7{flex-direction:column}
+#s7 .hd{
+  padding:22px 80px 18px;display:flex;align-items:baseline;gap:20px;
+  border-bottom:1px solid rgba(10,27,16,.1);flex-shrink:0;
+}
+#s7 .hd h2{
+  font-family:var(--F);font-size:34px;
+  font-weight:800;color:var(--ink);letter-spacing:-.02em;
+}
+#s7 .cards{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:16px 80px 24px;min-height:0}
+.sc{
+  background:var(--card);border:1px solid rgba(10,27,16,.1);border-radius:14px;
+  display:flex;flex-direction:column;overflow:hidden;border-top:3px solid var(--g);
+  min-height:0;
+}
+.sc .sthumb{aspect-ratio:16/9;width:100%;overflow:hidden;flex-shrink:0;position:relative}
+.sc .sbody{padding:22px 24px;display:flex;flex-direction:column;flex:1;min-height:0}
+.sc .sn{
+  font-family:var(--F);font-size:28px;color:var(--ink);
+  font-weight:800;opacity:.12;margin-bottom:6px;
+}
+.sc h3{
+  font-family:var(--F);font-size:26px;
+  color:var(--ink);font-weight:700;margin-bottom:10px;line-height:1.1;letter-spacing:-.01em;
+}
+.sc p{font-size:15px;color:var(--ink3);line-height:1.68;flex:1;margin-bottom:12px}
+.sc .sr{height:1px;background:rgba(10,27,16,.1);margin-bottom:10px}
+.sc ul{list-style:none}
+.sc ul li{font-size:14px;color:var(--g);padding:5px 0;display:flex;gap:8px;font-weight:600}
+.sc ul li::before{content:'✦';font-size:10px;margin-top:4px;opacity:.7}
+
+/* S8 — PRODUCT EXPERIENCE */
+#s8{flex-direction:column;padding:32px 80px 0}
+#s8 .hd{display:flex;align-items:baseline;gap:20px;margin-bottom:20px;flex-shrink:0}
+#s8 h2{
+  font-family:var(--F);font-size:52px;
+  font-weight:800;color:var(--ink);margin-top:8px;
+  line-height:1.0;letter-spacing:-.03em;
+}
+#s8 h2 em{font-family:var(--FI);font-style:italic;font-weight:400}
+#s8 .sb{font-size:16px;color:var(--ink3);margin-top:6px}
+#s8 .screens{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;align-items:end;min-height:0}
+.scol{display:flex;flex-direction:column;align-items:center;gap:10px}
+.scol .ph{width:100%;max-width:230px}
+.scol:nth-child(1) .ph{transform:translateY(16px) rotate(-3deg);opacity:.6}
+.scol:nth-child(2) .ph{transform:translateY(8px) rotate(-1.5deg);opacity:.8}
+.scol:nth-child(3) .ph{transform:none;box-shadow:0 28px 72px rgba(10,27,16,.22),0 0 0 1.5px rgba(10,27,16,.1)}
+.scol:nth-child(4) .ph{transform:translateY(8px) rotate(1.5deg);opacity:.8}
+.scol:nth-child(5) .ph{transform:translateY(16px) rotate(3deg);opacity:.6}
+.scol .cap{font-size:13px;color:var(--ink3);text-align:center;letter-spacing:.02em;line-height:1.4;padding-bottom:8px}
+#s8 .qb{
+  margin:18px -80px 0;padding:14px 100px;
+  background:var(--ink);
+  border-top:1px solid rgba(10,27,16,.15);
+  font-family:var(--FI);font-style:italic;font-size:16px;
+  color:var(--sl);text-align:center;flex-shrink:0;
+}
+
+/* S9 — BUSINESS MODEL */
+#s9{flex-direction:column}
+#s9 .hd{
+  padding:22px 80px 18px;display:flex;align-items:baseline;gap:20px;
+  border-bottom:1px solid rgba(10,27,16,.1);flex-shrink:0;
+}
+#s9 .hd h2{
+  font-family:var(--F);font-size:34px;
+  font-weight:800;color:var(--ink);letter-spacing:-.02em;
+}
+#s9 .body{
+  flex:1;display:grid;grid-template-columns:repeat(4,1fr) .5fr;
+  gap:16px;padding:16px 80px 0;min-height:0;
+}
+.rc{
+  background:var(--card);border:1px solid rgba(10,27,16,.1);border-radius:14px;
+  padding:22px 20px;display:flex;flex-direction:column;border-top:3px solid var(--g);
+  min-height:0;
+}
+.rc .ico{font-size:22px;color:var(--g);margin-bottom:10px}
+.rc h3{
+  font-family:var(--F);font-size:22px;
+  color:var(--ink);font-weight:700;margin-bottom:12px;line-height:1.1;letter-spacing:-.01em;
+}
+.rc .div{height:1px;background:rgba(10,27,16,.08);margin-bottom:10px}
+.rc ul{list-style:none;flex:1}
+.rc ul li{
+  font-size:15px;color:var(--ink3);padding:6px 0;
+  display:flex;gap:9px;align-items:flex-start;
+  line-height:1.5;border-bottom:1px solid rgba(10,27,16,.055);
+}
+.rc ul li::before{content:'→';color:var(--g);font-size:13px;flex-shrink:0;margin-top:2px}
+#s9 .aside{display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:center}
+#s9 .aside .ph{width:100%;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(10,27,16,.18)}
+#s9 .profit{
+  margin:12px -80px 0;padding:12px 80px;
+  background:var(--g);border-top:1px solid rgba(10,27,16,.12);
+  font-size:14px;color:rgba(198,211,172,.8);text-align:center;letter-spacing:.02em;
+  flex-shrink:0;
+}
+
+/* S10 — GO-TO-MARKET */
+#s10{flex-direction:row}
+#s10 .left{flex:1;display:flex;flex-direction:column;justify-content:center;padding:56px 44px 56px 88px}
+#s10 h2{
+  font-family:var(--F);font-size:56px;
+  font-weight:800;line-height:1.05;color:var(--ink);
+  margin:12px 0 28px;letter-spacing:-.03em;
+}
+#s10 h2 em{font-family:var(--FI);font-style:italic;font-weight:400}
+.ch{
+  background:var(--card);border:1px solid rgba(10,27,16,.1);border-radius:12px;
+  padding:18px 20px;display:flex;gap:16px;align-items:flex-start;margin-bottom:10px;
+  border-left:4px solid var(--g);
+}
+.ch .ci{font-size:18px;color:var(--g);flex-shrink:0;margin-top:2px}
+.ch h4{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;text-transform:uppercase;letter-spacing:.08em}
+.ch p{font-size:15px;color:var(--ink3);line-height:1.62}
+#s10 .right{
+  width:40%;display:flex;align-items:center;justify-content:center;
+  padding:32px 52px 32px 12px;background:var(--sl2);
+}
+#s10 .phone-fan{position:relative;width:360px;height:100%;display:flex;align-items:center;justify-content:center}
+#s10 .ph-t{position:absolute;top:6%;left:0;width:44%;transform:rotate(-4deg);z-index:1;opacity:.6}
+#s10 .ph-m{position:relative;width:54%;z-index:3}
+#s10 .ph-b{position:absolute;bottom:6%;right:0;width:40%;transform:rotate(4deg);z-index:2;opacity:.65}
+
+/* S11 — TRUST & SECURITY */
+#s11{flex-direction:row}
+#s11 .left{flex:1;display:flex;flex-direction:column;justify-content:center;padding:56px 44px 56px 88px}
+#s11 h2{
+  font-family:var(--F);font-size:68px;
+  font-weight:800;color:var(--ink);margin:12px 0 10px;
+  line-height:1.0;letter-spacing:-.03em;
+}
+#s11 h2 em{font-family:var(--FI);font-style:italic;font-weight:400}
+#s11 .sb{font-size:17px;color:var(--ink3);line-height:1.72;max-width:480px;margin-bottom:24px}
+#s11 .tg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
+.ti{
+  background:var(--card);border:1px solid rgba(10,27,16,.1);
+  border-radius:10px;padding:16px 18px;
+}
+.ti .tv{font-family:var(--F);font-size:18px;color:var(--g);font-weight:700;margin-bottom:4px}
+.ti .tl{font-size:14px;color:var(--ink3)}
+#s11 .ph-bar{
+  background:var(--g);border-radius:10px;
+  padding:14px 18px;font-size:14px;color:rgba(198,211,172,.8);line-height:1.65;
+}
+#s11 .right{
+  width:42%;display:flex;align-items:center;justify-content:center;
+  padding:28px 52px 28px 12px;background:var(--sl2);
+}
+#s11 .ph-back-sec{
+  position:absolute;right:36px;top:50%;transform:translateY(-55%) rotate(5deg);
+  width:200px;z-index:1;opacity:.45;
+}
+#s11 .ph-front-sec{position:relative;z-index:2;width:300px}
+
+/* S12 — GROWTH ROADMAP */
+#s12{flex-direction:column}
+#s12 .hd{
+  padding:22px 80px 18px;display:flex;align-items:baseline;gap:20px;
+  border-bottom:1px solid rgba(10,27,16,.1);flex-shrink:0;
+}
+#s12 .hd h2{
+  font-family:var(--F);font-size:34px;
+  font-weight:800;color:var(--ink);letter-spacing:-.02em;
+}
+#s12 .body{
+  flex:1;display:grid;grid-template-columns:repeat(3,1fr) .52fr;
+  gap:16px;padding:16px 80px 0;min-height:0;
+}
+.mc{
+  background:var(--card);border:1px solid rgba(10,27,16,.1);border-radius:14px;
+  display:flex;flex-direction:column;overflow:hidden;border-top:3px solid var(--g);
+  min-height:0;
+}
+.mc .mt{padding:18px 20px 12px;background:rgba(14,90,79,.07)}
+.mc .yr{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--g);text-transform:uppercase}
+.mc .th{
+  font-family:var(--F);font-size:24px;
+  color:var(--ink);font-weight:700;margin-top:6px;letter-spacing:-.01em;
+}
+.mc .mb{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column;min-height:0}
+.mc .uc{
+  font-family:var(--F);font-size:52px;
+  color:var(--g);font-weight:800;line-height:1;letter-spacing:-.02em;
+}
+.mc .ul{font-size:13px;color:var(--ink3);margin-bottom:12px;margin-top:4px}
+.mc .md{height:1px;background:rgba(10,27,16,.07);margin-bottom:12px}
+.mc .fc{font-size:15px;color:var(--ink3);line-height:1.68}
+#s12 .side{display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:center}
+#s12 .side .ph{width:100%;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(10,27,16,.16)}
+#s12 .ebitda{
+  margin:12px -80px 0;padding:12px 80px;
+  background:var(--g);border-top:1px solid rgba(10,27,16,.12);
+  font-size:14px;color:rgba(198,211,172,.8);text-align:center;
+  flex-shrink:0;
+}
+
+/* S13 — VISION */
+#s13{position:relative;overflow:hidden;background:var(--ink)}
+#s13 .bg{
+  position:absolute;inset:0;
+  background:url('vis_bg.jpg') center top / cover no-repeat, var(--ink);
+  filter:brightness(.55) saturate(.6);
+}
+#s13 .bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(100deg,rgba(10,27,16,.92) 0%,rgba(10,27,16,.6) 52%,rgba(10,27,16,.78) 100%);
+}
+#s13 .vc{
+  position:relative;z-index:2;flex:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:60px 100px;
+}
+#s13 .gb{width:52px;height:1.5px;background:var(--sl);opacity:.3;margin:20px auto}
+#s13 h2{
+  font-family:var(--F);font-size:72px;
+  font-weight:800;line-height:1.0;color:var(--sl);
+  max-width:900px;margin:0 auto;letter-spacing:-.03em;
+}
+#s13 h2 em{font-family:var(--FI);font-style:italic;font-weight:400;color:rgba(198,211,172,.75)}
+#s13 .vsb{
+  font-size:19px;color:rgba(198,211,172,.65);
+  line-height:1.75;max-width:580px;margin:26px auto 0;
+}
+#s13 .vph{
+  position:absolute;z-index:3;
+  right:56px;top:50%;transform:translateY(-50%);
+  display:flex;align-items:center;gap:16px;
+}
+#s13 .vph .ph-a{width:200px;transform:rotate(-3deg);opacity:.75}
+#s13 .vph .ph-b{width:172px;transform:rotate(3deg) translateY(24px);opacity:.55}
+#s13 .fn{position:absolute;bottom:20px;font-size:12px;color:rgba(198,211,172,.22);letter-spacing:.1em}
+
+/* S14 — THE ASK */
+#s14{flex-direction:column;position:relative;overflow:hidden}
+#s14::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--g);z-index:3}
+#s14 .top{padding:32px 80px 22px;display:flex;align-items:baseline;gap:20px;flex-shrink:0}
+#s14 h2{
+  font-family:var(--F);font-size:56px;
+  font-weight:800;line-height:1.0;color:var(--ink);
+  margin-top:10px;letter-spacing:-.03em;
+}
+#s14 h2 em{font-family:var(--FI);font-style:italic;font-weight:400}
+#s14 .mb{
+  flex:1;display:grid;grid-template-columns:repeat(4,1fr) .5fr;
+  gap:16px;padding:0 80px;min-height:0;
+}
+.ac{
+  background:var(--card);border:1px solid rgba(10,27,16,.1);border-radius:14px;
+  padding:22px 20px;display:flex;flex-direction:column;border-top:3px solid var(--g);
+  min-height:0;
+}
+.ac .ai{font-size:22px;color:var(--g);margin-bottom:10px}
+.ac h4{
+  font-family:var(--F);font-size:20px;
+  color:var(--ink);font-weight:700;margin-bottom:8px;letter-spacing:-.01em;
+}
+.ac p{font-size:15px;color:var(--ink3);line-height:1.68;flex:1}
+#s14 .aph{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#s14 .aph .ph{width:100%;border-radius:16px;overflow:hidden;box-shadow:0 20px 55px rgba(10,27,16,.18)}
+#s14 .cl{padding:18px 80px 26px;border-top:1px solid rgba(10,27,16,.1);flex-shrink:0}
+#s14 .cq{
+  font-family:var(--FI);font-style:italic;
+  font-size:22px;color:var(--ink);line-height:1.65;
+}
+#s14 .cq span{color:var(--g)}
+#s14 .ct{font-size:13px;color:var(--ink3);margin-top:8px;letter-spacing:.04em}
+</style>
+</head>
+<body>
+
+<div id="pb"></div>
+<button id="fsb" onclick="toggleFS()">⤢ Full Screen</button>
+<div id="hint">← → arrow keys to navigate</div>
+
+<div class="deck">
+
+<!-- ════════════════════════════════════════════════════
+     S1 — COVER
+     screen 15 full-bleed (hero woman) + screen 17 (gold orb) + screen 12 (Anya orb intro)
+     Designer logic: The woman IS the product. The gold voice orb says HOW it works.
+     ════════════════════════════════════════════════════ -->
+<section class="slide active" id="s1">
+  <div class="left">
+    <div class="wm a1">Women's Digital Bank · Sri Lanka</div>
+    <h1 class="a2">Financial dignity<br>is not a<br><em>privilege.</em></h1>
+    <div class="rule rl a3"></div>
+    <p class="sub a4">Money, dignity, growth — designed for women.<br>Introducing SheBank, powered by Anya AI.</p>
+    <div class="pills a5">
+      <span class="badge">Voice-Led</span>
+      <span class="badge o">AI-Powered</span>
+      <span class="badge o">Women-First</span>
+    </div>
+    <p class="meta a6">Confidential — Seed Round Pitch · 2024</p>
+  </div>
+  <div class="right">
+    <div class="bg-hero"></div>
+    <div class="phones">
+      <div class="ph ph-b as2"><div class="imgph"><div class="pic">▢</div><div class="pin">cover_ph2.jpg</div></div></div>
+      <div class="ph ph-a as1"><div class="imgph"><div class="pic">▢</div><div class="pin">cover_ph1.jpg</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     S2 — THE PROBLEM
+     screen 6 (Good morning Elena — bills, alerts, complexity)
+     Designer logic: This screen IS the problem — daily financial stress without proper tools.
+     ════════════════════════════════════════════════════ -->
+<section class="slide" id="s2">
+  <div class="left">
+    <div class="top">
+      <span class="lbl a1">01 — The Problem</span>
+      <h2 class="a2">Women are left behind by every system built without them.</h2>
+    </div>
+    <div class="probs">
+      <div class="prow a3">
+        <div class="pn">01</div>
+        <div class="pt">
+          <h3>Systemic Exclusion</h3>
+          <p>Women-owned businesses face a persistent finance gap — chronically underfinanced and overlooked by institutions designed for a different era.</p>
+        </div>
+      </div>
+      <div class="prow a4">
+        <div class="pn">02</div>
+        <div class="pt">
+          <h3>Mismatched Products</h3>
+          <p>Banking products are built for traditional male-led models — failing the real rhythm and cash flows of women's financial lives.</p>
+        </div>
+      </div>
+      <div class="prow a5">
+        <div class="pn">03</div>
+        <div class="pt">
+          <h3>Impossible Barriers</h3>
+          <p>Complex documentation, lack of collateral, and opaque credit scoring block female entrepreneurs from the capital and dignity they deserve.</p>
+        </div>
+      </div>
+    </div>
+    <div class="stat-bar a6">
+      <div class="bn">$2.5B+</div>
+      <div>
+        <div class="bl">Unmet credit demand for women-owned SMEs in Sri Lanka alone</div>
+        <div class="src">Source: IFC / World Bank Gender Finance Reports</div>
+      </div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="ph ph-big as1"><div class="imgph"><div class="pic">▢</div><div class="pin">prob_ph.jpg</div></div></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     S3 — WHY NOW
+     screen 13 (Good morning Maya — digital adoption, voice active) + screen 3 (Business Dashboard)
+     Designer logic: Screens show digital adoption is ALREADY happening — the moment is NOW.
+     ════════════════════════════════════════════════════ -->
+<section class="slide" id="s3">
+  <div class="left">
+    <span class="lbl a1">02 — Why Now</span>
+    <h2 class="a2">A perfect storm<br>for <em>change.</em></h2>
+    <div class="wl">
+      <div class="wc a3">
+        <div class="wi">◉</div>
+        <div>
+          <h4>Mobile-First Nation</h4>
+          <p>Rapid smartphone and mobile payment adoption is creating a massive digital-ready user base primed for a new kind of bank built around them.</p>
+        </div>
+      </div>
+      <div class="wc a4">
+        <div class="wi">◈</div>
+        <div>
+          <h4>Policy Backing</h4>
+          <p>Financial inclusion for women is a top policy objective for the Central Bank of Sri Lanka (CBSL). Regulatory tailwinds have never been stronger.</p>
+        </div>
+      </div>
+      <div class="wc a5">
+        <div class="wi">◆</div>
+        <div>
+          <h4>Strategic Capital Ready</h4>
+          <p>ADB and WE-Fi are actively seeking partner-led pilots. A global funding framework makes our model viable from day one.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="stack">
+      <div class="ph ph-back as2"><div class="imgph"><div class="pic">▢</div><div class="pin">why_ph_back.jpg</div></div></div>
+      <div class="ph ph-front as1"><div class="imgph"><div class="pic">▢</div><div class="pin">why_ph_front.jpg</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     S4 — THE OPPORTUNITY
+     screen 7 (Decision Impact $342,000) — ONE large phone
+     Designer logic: A single app screen showing six-figure impact mirrors the $2.5B market stat.
+     ════════════════════════════════════════════════════ -->
+<section class="slide" id="s4">
+  <div class="left">
+    <span class="lbl a1">03 — The Opportunity</span>
+    <div class="rule a2" style="width:150px;margin:12px 0"></div>
+    <h2 class="a3">The female economy<br>is the next frontier.</h2>
+    <p class="sub a4">Sri Lanka's women are the largest underserved financial segment — with higher brand loyalty, lower churn, and 3× greater lifetime value than any other banking cohort.</p>
+    <div class="stats a5">
+      <div class="ostat"><div class="v">$2.5B+</div><div class="d">Unmet SME credit gap for women in Sri Lanka</div></div>
+      <div class="ostat"><div class="v">68%</div><div class="d">Women lacking access to formal financial products</div></div>
+      <div class="ostat"><div class="v">3×</div><div class="d">Higher LTV vs. general banking segments</div></div>
+    </div>
+    <div class="note a6">🌏 &nbsp;Pilot in Sri Lanka → Scale regionally via established strategic partners</div>
+  </div>
+  <div class="right">
+    <div class="ph ph-opp as1"><div class="imgph"><div class="pic">▢</div><div class="pin">opp_ph.jpg</div></div></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     S5 — MEET ANYA
+     screen 12 (left — Anya orb intro) + screen 16 (center — listening) + screen 13 (right — morning brief)
+     Designer logic: Three faces of Anya — the intro, the active listen, the daily companion.
+     ════════════════════════════════════════════════════ -->
+<section class="slide" id="s5">
+  <div class="left">
+    <span class="lbl a1">04 — Product Vision</span>
+    <div class="rule a2" style="width:140px;margin:11px 0"></div>
+    <h2 class="a3">Meet Anya.<br><em>Your financial ally.</em></h2>
+    <p class="tg a4">Not a bank. A financial life-partner — voice-led, contextually aware, always by your side.</p>
+    <div class="pills a5">
+      <div class="pill">◎ &nbsp;Voice-Led</div>
+      <div class="pill">◈ &nbsp;AI-Powered</div>
+      <div class="pill">◆ &nbsp;Women-First</div>
+    </div>
+    <div class="conv a6">
+      <div class="q">"Anya, can I afford that new laptop for my business?"</div>
+      <div class="a">"Yes — looking at your cash flow and upcoming bills, you can. You'll maintain your 3-month safety net with $4,350 residual. Shall I proceed?"</div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="ph ph-l as3"><div class="imgph"><div class="pic">▢</div><div class="pin">anya_ph_left.jpg</div></div></div>
+    <div class="ph ph-c as1"><div class="imgph"><div class="pic">▢</div><div class="pin">anya_ph_center.jpg</div></div></div>
+    <div class="ph ph-r as2"><div class="imgph"><div class="pic">▢</div><div class="pin">anya_ph_right.jpg</div></div></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     S6 — CORE FEATURES
+     Each card header: screen 8 (Save), screen copy (Transact), screen 5 (Borrow), screen 4 (Grow)
+     Designer logic: Show the real UI for each pillar — proof over promise.
+     ════════════════════════════════════════════════════ -->
+<section class="slide" id="s6">
+  <div class="hd">
+    <span class="lbl">05 — Core Features</span>
+    <h2 class="a2">Four pillars. One seamless experience.</h2>
+  </div>
+  <div class="cards">
+    <div class="fc a3">
+      <div class="thumb"><div class="imgph"><div class="pic">▢</div><div class="pin">feat_save.jpg</div></div></div>
+      <div class="body">
+        <div class="ico">◎</div>
+        <div class="ft"><span class="badge">Save</span></div>
+        <h3>Smart Savings</h3>
+        <ul>
+          <li>Goal-based savings vaults</li>
+          <li>Automated round-up micro-savings</li>
+          <li>Household + business separation</li>
+          <li>Visual milestone tracking</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fc a4">
+      <div class="thumb"><div class="imgph"><div class="pic">▢</div><div class="pin">feat_transact.jpg</div></div></div>
+      <div class="body">
+        <div class="ico">◈</div>
+        <div class="ft"><span class="badge">Transact</span></div>
+        <h3>Premium Payments</h3>
+        <ul>
+          <li>Voice-triggered P2P transfers</li>
+          <li>LankaQR integration</li>
+          <li>Anya Instant Pay — one tap</li>
+          <li>Real-time transaction insights</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fc a5">
+      <div class="thumb"><div class="imgph"><div class="pic">▢</div><div class="pin">feat_borrow.jpg</div></div></div>
+      <div class="body">
+        <div class="ico">◆</div>
+        <div class="ft"><span class="badge">Borrow</span></div>
+        <h3>Empowerment Credit</h3>
+        <ul>
+          <li>Data-driven, collateral-free loans</li>
+          <li>Flexible repayment cycles</li>
+          <li>AI affordability analysis</li>
+          <li>Decision in minutes, not weeks</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fc a6">
+      <div class="thumb"><div class="imgph"><div class="pic">▢</div><div class="pin">feat_grow.jpg</div></div></div>
+      <div class="body">
+        <div class="ico">✦</div>
+        <div class="ft"><span class="badge">Grow</span></div>
+        <h3>Her Circle &amp; Beyond</h3>
+        <ul>
+          <li>Community network &amp; mentorship</li>
+          <li>Business coaching layer</li>
+          <li>Curated partner marketplace</li>
+          <li>Exclusive member rewards</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     S7 — TARGET SEGMENTS
+     screen 9 (Salaried — life synchronised), screen 3 (Entrepreneur — business dashboard), screen 6 (Micro — daily brief)
+     Designer logic: Each screen IS the persona's reality — no explanation needed.
+     ════════════════════════════════════════════════════ -->
+<section class="slide" id="s7">
+  <div class="hd">
+    <span class="lbl">06 — Target Segments</span>
+    <h2 class="a2">Three women. One platform.</h2>
+  </div>
+  <div class="cards">
+    <div class="sc a3">
+      <div class="sthumb"><div class="imgph"><div class="pic">▢</div><div class="pin">seg_professional.jpg</div></div></div>
+      <div class="sbody">
+        <div class="sn">01</div>
+        <h3>The Salaried Professional</h3>
+        <p>Urban, digitally confident, career-driven. She wants wealth management, lifestyle benefits, and her financial life woven into her ambition.</p>
+        <div class="sr"></div>
+        <ul>
+          <li>Modern wealth management</li>
+          <li>Lifestyle &amp; travel benefits</li>
+          <li>Automated savings goals</li>
+          <li>Premium digital experience</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sc a4">
+      <div class="sthumb"><div class="imgph"><div class="pic">▢</div><div class="pin">seg_entrepreneur.jpg</div></div></div>
+      <div class="sbody">
+        <div class="sn">02</div>
+        <h3>The Dynamic Entrepreneur</h3>
+        <p>Running a growing business — or ready to. She needs capital, tools, networks, and a partner who understands irregular income.</p>
+        <div class="sr"></div>
+        <ul>
+          <li>Growth capital access</li>
+          <li>Business digital dashboard</li>
+          <li>Networking &amp; mentorship</li>
+          <li>Inventory financing</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sc a5">
+      <div class="sthumb"><div class="imgph"><div class="pic">▢</div><div class="pin">seg_micro.jpg</div></div></div>
+      <div class="sbody">
+        <div class="sn">03</div>
+        <h3>The Micro-Entrepreneur</h3>
+        <p>Informal earner, market trader, home-based business. She needs safety, formalization, and a dignified first step into finance.</p>
+        <div class="sr"></div>
+        <ul>
+          <li>Micro-credit access</li>
+          <li>Financial literacy tools</li>
+          <li>Safety &amp; formalization</li>
+          <li>Community support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     S8 — PRODUCT EXPERIENCE
+     Arc: screen 17 → screen 6 → screen copy → screen 16 → screen 9
+     Designer logic: A full-day story — Wake up → Morning brief → Transact → Get advice → Life in sync
+     ════════════════════════════════════════════════════ -->
+<section class="slide" id="s8">
+  <div class="hd">
+    <span class="lbl a1">07 — Product Experience</span>
+    <div>
+      <h2 class="a2">A day in Anya's world.</h2>
+      <p class="sb a3">From waking up to winding down — Anya is always there.</p>
+    </div>
+  </div>
+  <div class="screens">
+    <div class="scol a3">
+      <div class="ph"><div class="imgph"><div class="pic">▢</div><div class="pin">exp_voice.jpg</div></div></div>
+      <div class="cap">Voice auth<br>Good morning</div>
+    </div>
+    <div class="scol a4">
+      <div class="ph"><div class="imgph"><div class="pic">▢</div><div class="pin">exp_morning.jpg</div></div></div>
+      <div class="cap">Daily brief<br>Bills &amp; savings</div>
+    </div>
+    <div class="scol a3">
+      <div class="ph"><div class="imgph"><div class="pic">▢</div><div class="pin">exp_transact.jpg</div></div></div>
+      <div class="cap">Send money<br>instantly</div>
+    </div>
+    <div class="scol a4">
+      <div class="ph"><div class="imgph"><div class="pic">▢</div><div class="pin">exp_advice.jpg</div></div></div>
+      <div class="cap">Smart advice<br>in real time</div>
+    </div>
+    <div class="scol a3">
+      <div class="ph"><div class="imgph"><div class="pic">▢</div><div class="pin">exp_sync.jpg</div></div></div>
+      <div class="cap">Your life<br>synchronised</div>
+    </div>
+  </div>
+  <div class="qb af3">"Your voice is your key. &nbsp;·&nbsp; Your goals are your guide. &nbsp;·&nbsp; Anya is always listening."</div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     S9 — BUSINESS MODEL
+     4 revenue cards + side: screen 3 (business revenue) + screen 11 (payment sent)
+     Designer logic: Screen 3 shows real revenue numbers. Screen 11 shows a real transaction.
+     ════════════════════════════════════════════════════ -->
+<section class="slide" id="s9">
+  <div class="hd">
+    <span class="lbl">08 — Business Model</span>
+    <h2 class="a2">Four revenue streams. One thriving ecosystem.</h2>
+  </div>
+  <div class="body">
+    <div class="rc a3">
+      <div class="ico">◎</div>
+      <h3>Transactional Revenue</h3>
+      <div class="div"></div>
+      <ul>
+        <li>Payment processing fees</li>
+        <li>Interchange on card usage</li>
+        <li>Cross-border transfer margins</li>
+      </ul>
+    </div>
+    <div class="rc a4">
+      <div class="ico">◈</div>
+      <h3>Net Interest Margin</h3>
+      <div class="div"></div>
+      <ul>
+        <li>Tailored business credit lines</li>
+        <li>Micro-lending spreads</li>
+        <li>Asset-backed financing</li>
+      </ul>
+    </div>
+    <div class="rc a5">
+      <div class="ico">◆</div>
+      <h3>Ecosystem Commissions</h3>
+      <div class="div"></div>
+      <ul>
+        <li>Insurance referral fees</li>
+        <li>Health &amp; wellness partners</li>
+        <li>Business service marketplace</li>
+      </ul>
+    </div>
+    <div class="rc a6">
+      <div class="ico">✦</div>
+      <h3>Premium Subscriptions</h3>
+      <div class="div"></div>
+      <ul>
+        <li>Tiered business tool access</li>
+        <li>Concierge financial support</li>
+        <li>Exclusive network access</li>
+      </ul>
+    </div>
+    <div class="aside af2">
+      <div class="ph"><div class="imgph"><div class="pic">▢</div><div class="pin">biz_ph1.jpg</div></div></div>
+      <div class="ph" style="margin-top:6px"><div class="imgph"><div class="pic">▢</div><div class="pin">biz_ph2.jpg</div></div></div>
+    </div>
+  </div>
+  <div class="profit a6">EBITDA positive in Year 3 &nbsp;·&nbsp; High LTV / Low churn segment &nbsp;·&nbsp; Scale drives exponential unit economics</div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     S10 — GO-TO-MARKET
+     Fan: screen 1 (Flourish Rewards — top) + screen 4 (Her Circle — center) + screen 10 (Boutique — bottom)
+     Designer logic: Each screen represents a different distribution channel's reach.
+     ════════════════════════════════════════════════════ -->
+<section class="slide" id="s10">
+  <div class="left">
+    <span class="lbl a1">09 — Go-To-Market</span>
+    <div class="rule a2" style="width:140px;margin:11px 0"></div>
+    <h2 class="a3">Community-powered.<br>Strategically distributed.</h2>
+    <div class="ch a4">
+      <div class="ci">◉</div>
+      <div><h4>SANASA Network</h4><p>Sri Lanka's largest cooperative — 1M+ members, deep community trust, rural reach already part of daily life.</p></div>
+    </div>
+    <div class="ch a5">
+      <div class="ci">◈</div>
+      <div><h4>Corporate Partnerships</h4><p>Direct acquisition via employee wellness programs and salary integrations — reaching professionals at scale.</p></div>
+    </div>
+    <div class="ch a6">
+      <div class="ci">◆</div>
+      <div><h4>Entrepreneur Networks</h4><p>Women's chambers, business associations, startup communities — high-value, low-cost acquisition.</p></div>
+    </div>
+    <div class="ch a6">
+      <div class="ci">✦</div>
+      <div><h4>Banking Rail Partners</h4><p>Rapid nationwide deployment via existing Bank and PSP infrastructure — no need to build from scratch.</p></div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="phone-fan">
+      <div class="ph ph-t as3"><div class="imgph"><div class="pic">▢</div><div class="pin">gtm_ph_top.jpg</div></div></div>
+      <div class="ph ph-m as1"><div class="imgph"><div class="pic">▢</div><div class="pin">gtm_ph_mid.jpg</div></div></div>
+      <div class="ph ph-b as2"><div class="imgph"><div class="pic">▢</div><div class="pin">gtm_ph_bot.jpg</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     S11 — TRUST & SECURITY
+     screen 14 (The Sanctuary) DOMINANT + screen 17 (Voice key) behind
+     Designer logic: Screen 14 IS the security story. It speaks for itself — show it huge.
+     ════════════════════════════════════════════════════ -->
+<section class="slide" id="s11">
+  <div class="left">
+    <span class="lbl a1">10 — Trust &amp; Security</span>
+    <div class="rule a2" style="width:140px;margin:11px 0"></div>
+    <h2 class="a3">The Sanctuary.</h2>
+    <p class="sb a4">Every layer of SheBank is designed around one principle: your data, your money, your rules.</p>
+    <div class="tg a5">
+      <div class="ti"><div class="tv">99.9%</div><div class="tl">Uptime SLA guarantee</div></div>
+      <div class="ti"><div class="tv">Bank-Grade</div><div class="tl">AES-256 encryption</div></div>
+      <div class="ti"><div class="tv">Biometric</div><div class="tl">Voice + face authentication</div></div>
+      <div class="ti"><div class="tv">Zero-Trust</div><div class="tl">Multi-factor fraud shield</div></div>
+      <div class="ti"><div class="tv">CBSL</div><div class="tl">Full AML / KYC compliant</div></div>
+      <div class="ti"><div class="tv">Data Sovereign</div><div class="tl">Privacy by design — no data sold</div></div>
+    </div>
+    <div class="ph-bar a6">Phase 1: Partner bank licence &nbsp;→&nbsp; Phase 2: PSP / Finance Company &nbsp;→&nbsp; Phase 3: Full charter</div>
+  </div>
+  <div class="right">
+    <div class="ph ph-back-sec as2"><div class="imgph"><div class="pic">▢</div><div class="pin">sec_ph_back.jpg</div></div></div>
+    <div class="ph ph-front-sec as1"><div class="imgph"><div class="pic">▢</div><div class="pin">sec_ph_front.jpg</div></div></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     S12 — GROWTH ROADMAP
+     Side: screen 18 (You're all set — the goal we're building toward) + screen 9 (daily use at scale)
+     Designer logic: "You're all set" is the end state. Show it alongside the journey.
+     ════════════════════════════════════════════════════ -->
+<section class="slide" id="s12">
+  <div class="hd">
+    <span class="lbl">11 — Growth Roadmap</span>
+    <h2 class="a2">Ambitious. Disciplined. Profitable.</h2>
+  </div>
+  <div class="body">
+    <div class="mc a3">
+      <div class="mt"><div class="yr">Year 1</div><div class="th">Pilot &amp; Proof</div></div>
+      <div class="mb">
+        <div class="uc">50,000</div>
+        <div class="ul">active users</div>
+        <div class="md"></div>
+        <div class="fc">Unit economics validated. Product-market fit established. Core user trust built through high-touch experience.</div>
+      </div>
+    </div>
+    <div class="mc a4">
+      <div class="mt"><div class="yr">Year 2</div><div class="th">Scale</div></div>
+      <div class="mb">
+        <div class="uc">180,000</div>
+        <div class="ul">active users</div>
+        <div class="md"></div>
+        <div class="fc">Lending expansion launched. Ecosystem services activated. Corporate partnerships driving high-volume acquisition.</div>
+      </div>
+    </div>
+    <div class="mc a5">
+      <div class="mt"><div class="yr">Year 3</div><div class="th">Market Leader</div></div>
+      <div class="mb">
+        <div class="uc">500,000</div>
+        <div class="ul">active users</div>
+        <div class="md"></div>
+        <div class="fc">Dominant female economy share. EBITDA positive. Regional expansion via strategic partner network.</div>
+      </div>
+    </div>
+    <div class="side as2">
+      <div class="ph"><div class="imgph"><div class="pic">▢</div><div class="pin">road_ph1.jpg</div></div></div>
+      <div class="ph" style="margin-top:6px"><div class="imgph"><div class="pic">▢</div><div class="pin">road_ph2.jpg</div></div></div>
+    </div>
+  </div>
+  <div class="ebitda a6">EBITDA turns positive in Year 3 as usage and lending scale exponentially</div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     S13 — VISION
+     screen 15 full-bleed BG (the woman) + screen 18 + screen 12 floating right
+     Designer logic: She's the vision. "You're all set" is the promise. The Anya orb is the means.
+     ════════════════════════════════════════════════════ -->
+<section class="slide" id="s13">
+  <div class="bg"></div>
+  <div class="vc">
+    <span class="lbl a1" style="display:block;text-align:center">Vision</span>
+    <div class="gb a2"></div>
+    <h2 class="a3">
+      One day, every woman in Sri Lanka<br>
+      will have a <em>financial ally</em><br>
+      she can trust.
+    </h2>
+    <div class="gb" style="margin-top:20px" class="a4"></div>
+    <p class="vsb a5">Not just a bank account.<br>A seat at the table of her own financial life.</p>
+  </div>
+  <div class="vph">
+    <div class="ph ph-a as1"><div class="imgph"><div class="pic">▢</div><div class="pin">vis_ph_a.jpg</div></div></div>
+    <div class="ph ph-b as2"><div class="imgph"><div class="pic">▢</div><div class="pin">vis_ph_b.jpg</div></div></div>
+  </div>
+  <div class="fn af3">SheBank · Built with Anya AI · Sri Lanka</div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     S14 — THE ASK
+     screen 18 (You're all set, Maya) — the closing metaphor
+     Designer logic: "You're all set" = we're ready, the product is ready, join us.
+     ════════════════════════════════════════════════════ -->
+<section class="slide" id="s14">
+  <div class="top">
+    <span class="lbl a1">14 — The Ask</span>
+    <h2 class="a2">Join us in redefining<br>financial dignity.</h2>
+  </div>
+  <div class="mb">
+    <div class="ac a3">
+      <div class="ai">◎</div>
+      <h4>Seed Capital</h4>
+      <p>Funding to finalise the MVP and secure key strategic partnerships for a high-impact launch.</p>
+    </div>
+    <div class="ac a4">
+      <div class="ai">◈</div>
+      <h4>Pilot Execution</h4>
+      <p>Resources to run a high-impact pilot and prove core unit economics with real users at scale.</p>
+    </div>
+    <div class="ac a5">
+      <div class="ai">◆</div>
+      <h4>Team Growth</h4>
+      <p>Key hires in product, community, and risk management to scale operations with confidence.</p>
+    </div>
+    <div class="ac a6">
+      <div class="ai">✦</div>
+      <h4>Strategic Vision</h4>
+      <p>Building the definitive financial platform for women across Sri Lanka and the region.</p>
+    </div>
+    <div class="aph as1">
+      <div class="ph"><div class="imgph"><div class="pic">▢</div><div class="pin">ask_ph.jpg</div></div></div>
+    </div>
+  </div>
+  <div class="cl">
+    <div class="cq a5">"Together, we build the bank <span>Sri Lanka's women have always deserved.</span>"</div>
+    <div class="ct af3">shebank.lk &nbsp;·&nbsp; hello@shebank.lk &nbsp;·&nbsp; <a href="strategy.html" style="color:var(--gold);opacity:.7;text-decoration:none;border-bottom:1px solid rgba(212,169,79,.3)">Full Strategy →</a> &nbsp;·&nbsp; Confidential — Not for distribution</div>
+  </div>
+</section>
+
+</div><!-- /deck -->
+
+<div id="nav">
+  <button class="nb" id="pvb" onclick="go(-1)" disabled>←</button>
+  <div id="dots"></div>
+  <span id="ctr">1 / 14</span>
+  <button class="nb" id="nxb" onclick="go(1)">→</button>
+</div>
+
+<script>
+/* ─── 1920×1080 canvas scaling ─────────────────────────────────────── */
+function scaleCanvas(){
+  const deck=document.querySelector('.deck');
+  const s=Math.min(window.innerWidth/1920,window.innerHeight/1080);
+  deck.style.transform=`scale(${s})`;
+  deck.style.left=`${(window.innerWidth-1920*s)/2}px`;
+  deck.style.top=`${(window.innerHeight-1080*s)/2}px`;
+}
+window.addEventListener('resize',scaleCanvas);
+scaleCanvas();
+
+const N=14;let cur=0,busy=false;
+const slides=document.querySelectorAll('.slide');
+const dotsEl=document.getElementById('dots');
+const ctr=document.getElementById('ctr');
+const pb=document.getElementById('pb');
+const pvb=document.getElementById('pvb');
+const nxb=document.getElementById('nxb');
+const hint=document.getElementById('hint');
+
+for(let i=0;i<N;i++){
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' on':'');
+  d.onclick=()=>go(i-cur);
+  dotsEl.appendChild(d);
+}
+
+function ui(){
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===cur));
+  ctr.textContent=`${cur+1} / ${N}`;
+  pb.style.width=`${(cur+1)/N*100}%`;
+  pvb.disabled=cur===0;
+  nxb.disabled=cur===N-1;
+}
+
+function go(d){
+  if(busy)return;
+  const nxt=cur+d;
+  if(nxt<0||nxt>=N)return;
+  busy=true;
+  slides[cur].classList.remove('active');
+  slides[cur].classList.add('exit');
+  slides[nxt].classList.add('active');
+  cur=nxt;ui();
+  setTimeout(()=>{slides.forEach(s=>s.classList.remove('exit'));busy=false},650);
+}
+
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown',' '].includes(e.key)){e.preventDefault();go(1)}
+  else if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();go(-1)}
+  else if(e.key==='Home')go(-cur);
+  else if(e.key==='End')go(N-1-cur);
+  hint.classList.add('gone');
+});
+
+let tx=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>45)go(dx<0?1:-1)},{passive:true});
+
+function toggleFS(){
+  if(!document.fullscreenElement){document.documentElement.requestFullscreen();document.getElementById('fsb').textContent='✕ Exit'}
+  else{document.exitFullscreen();document.getElementById('fsb').textContent='⤢ Full Screen'}
+}
+
+setTimeout(()=>hint.classList.add('gone'),3200);
+ui();
+</script>
+</body>
+</html>

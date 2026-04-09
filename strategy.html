@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HerBank — Comprehensive Strategy Document</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── Design tokens ─────────────────────────────────── */
+:root{
+  --g:#0E5A4F;--gd:#052018;--gl:#1D7A6A;
+  --gold:#D4A94F;--goldd:#B8893A;
+  --sage:#C7D2C8;--sagedim:#8A9E92;
+  --ink:#0D2B25;--ink2:#2A4A44;--ink3:#5A7A72;
+  --paper:#FDFAF5;--paper2:#F5F0E8;--paper3:#EDE6D6;
+  --F:'Playfair Display',serif;--S:'Inter',sans-serif;
+  --a4w:210mm;
+}
+
+/* ── Reset ─────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;color:var(--ink);background:#D8D0C4}
+body{font-family:var(--S);line-height:1.6}
+
+/* ── Page containers ──────────────────────────────── */
+.pages{display:flex;flex-direction:column;align-items:center;gap:12px;padding:32px 16px}
+.page{
+  width:var(--a4w);background:var(--paper);
+  box-shadow:0 4px 40px rgba(0,0,0,.18),0 1px 4px rgba(0,0,0,.12);
+  position:relative;overflow:hidden;
+}
+.page-inner{padding:18mm 16mm 16mm}
+
+/* ── Cover ────────────────────────────────────────── */
+.cover{
+  min-height:297mm;
+  background:linear-gradient(160deg,var(--gd) 0%,#073D33 40%,#0B4D42 70%,var(--g) 100%);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:0;
+}
+.cover-top{padding:22mm 18mm 0}
+.cover-eyebrow{
+  font-family:var(--S);font-size:8.5pt;font-weight:600;letter-spacing:.18em;
+  color:rgba(212,169,79,.7);text-transform:uppercase;margin-bottom:14mm;
+}
+.cover-rule{width:48px;height:2px;background:var(--gold);margin-bottom:10mm}
+.cover h1{
+  font-family:var(--F);font-size:52pt;font-weight:700;line-height:1.05;
+  color:#FFFFFF;margin-bottom:4mm;
+}
+.cover h1 em{color:var(--gold);font-style:italic}
+.cover-sub{
+  font-family:var(--F);font-size:14pt;color:rgba(199,210,200,.85);
+  font-style:italic;margin-bottom:14mm;
+}
+.cover-tagline{
+  font-family:var(--S);font-size:9.5pt;color:rgba(199,210,200,.6);
+  max-width:120mm;line-height:1.7;
+}
+.cover-stats{
+  display:flex;gap:0;border-top:1px solid rgba(212,169,79,.2);
+  padding:8mm 18mm;
+}
+.cs{flex:1;padding:4mm 0;border-right:1px solid rgba(212,169,79,.12)}
+.cs:last-child{border-right:none;padding-right:0}
+.cs:not(:first-child){padding-left:8mm}
+.cs .v{font-family:var(--F);font-size:22pt;color:var(--gold);font-weight:700;line-height:1}
+.cs .d{font-size:7.5pt;color:rgba(199,210,200,.6);margin-top:1mm;letter-spacing:.02em}
+.cover-footer{
+  background:rgba(0,0,0,.25);
+  padding:5mm 18mm;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.cf-left{font-size:7.5pt;color:rgba(199,210,200,.5);letter-spacing:.04em}
+.cf-right{
+  font-family:var(--F);font-style:italic;font-size:8pt;
+  color:rgba(212,169,79,.6);
+}
+
+/* ── Section headers ──────────────────────────────── */
+.sec-header{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:7mm;padding-bottom:3mm;
+  border-bottom:1px solid var(--paper3);
+}
+.sec-num{
+  font-family:var(--S);font-size:7pt;font-weight:700;letter-spacing:.12em;
+  color:var(--gold);background:rgba(212,169,79,.1);
+  padding:2px 6px;border-radius:3px;
+  border:1px solid rgba(212,169,79,.25);
+}
+.sec-label{font-size:7pt;letter-spacing:.14em;font-weight:600;color:var(--sagedim);text-transform:uppercase}
+.sec-title{
+  font-family:var(--F);font-size:20pt;font-weight:700;color:var(--g);
+  line-height:1.15;margin-bottom:3mm;
+}
+.sec-title em{color:var(--gold);font-style:italic}
+
+/* ── Body text ────────────────────────────────────── */
+p,li{font-size:9.5pt;color:var(--ink2);line-height:1.72}
+.lead{font-size:11pt;color:var(--ink);line-height:1.65;font-weight:400;
+  border-left:3px solid var(--gold);padding-left:4mm;margin-bottom:6mm}
+
+/* ── KPI callout cards ────────────────────────────── */
+.kpi-row{display:flex;gap:4mm;margin:5mm 0}
+.kpi{
+  flex:1;background:linear-gradient(135deg,rgba(14,90,79,.06),rgba(14,90,79,.03));
+  border:1px solid rgba(14,90,79,.12);border-radius:5px;
+  padding:4mm;text-align:center;
+}
+.kpi .kv{font-family:var(--F);font-size:20pt;font-weight:700;color:var(--g);line-height:1}
+.kpi .kl{font-size:7.5pt;color:var(--ink3);margin-top:1mm;line-height:1.4}
+.kpi.gold{border-color:rgba(212,169,79,.25);background:linear-gradient(135deg,rgba(212,169,79,.08),rgba(212,169,79,.03))}
+.kpi.gold .kv{color:var(--goldd)}
+
+/* ── Tables ───────────────────────────────────────── */
+.tbl-wrap{margin:4mm 0;overflow:hidden;border-radius:5px;border:1px solid var(--paper3)}
+.tbl-title{font-size:7.5pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--g);padding:2.5mm 4mm;background:rgba(14,90,79,.06);
+  border-bottom:1px solid var(--paper3)}
+table{width:100%;border-collapse:collapse}
+th{font-family:var(--S);font-size:7.5pt;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--g);
+  background:rgba(14,90,79,.05);padding:3mm 3.5mm;
+  border-bottom:1.5px solid rgba(14,90,79,.12);text-align:left}
+td{font-size:8.5pt;color:var(--ink2);padding:2.8mm 3.5mm;
+  border-bottom:1px solid var(--paper3);vertical-align:top;line-height:1.5}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--paper2)}
+td strong{color:var(--ink);font-weight:600}
+.badge-g{display:inline-block;background:rgba(14,90,79,.1);color:var(--g);
+  font-size:7pt;font-weight:700;padding:1px 5px;border-radius:3px;border:1px solid rgba(14,90,79,.18)}
+.badge-gold{background:rgba(212,169,79,.12);color:var(--goldd);border-color:rgba(212,169,79,.3)}
+.badge-red{background:rgba(180,50,50,.08);color:#9B3030;border-color:rgba(180,50,50,.2)}
+.badge-amber{background:rgba(200,120,30,.1);color:#9B6020;border-color:rgba(200,120,30,.25)}
+
+/* ── Feature cards ────────────────────────────────── */
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:5mm 0}
+.feat-card{
+  background:var(--paper2);border-radius:5px;padding:4mm;
+  border:1px solid var(--paper3);
+}
+.feat-card .fc-icon{font-size:16pt;margin-bottom:2mm;line-height:1}
+.feat-card h4{font-family:var(--F);font-size:11pt;color:var(--g);margin-bottom:1.5mm}
+.feat-card p{font-size:8.5pt;color:var(--ink3);line-height:1.6}
+.feat-card ul{padding-left:3.5mm;margin-top:2mm}
+.feat-card ul li{font-size:8pt;color:var(--ink3);padding:0.8mm 0}
+.feat-card ul li::marker{color:var(--gold)}
+
+/* ── Pull quote ───────────────────────────────────── */
+.pq{
+  background:linear-gradient(135deg,var(--g),#0B4D42);
+  border-radius:6px;padding:6mm 7mm;margin:5mm 0;
+  position:relative;overflow:hidden;
+}
+.pq::before{content:'\201C';font-family:var(--F);font-size:72pt;
+  color:rgba(212,169,79,.15);position:absolute;top:-4mm;left:3mm;line-height:1}
+.pq p{font-family:var(--F);font-style:italic;font-size:12pt;color:#FFFFFF;
+  line-height:1.55;position:relative;z-index:1}
+.pq .attr{font-family:var(--S);font-size:8pt;color:rgba(199,210,200,.65);
+  margin-top:3mm;letter-spacing:.06em;position:relative;z-index:1}
+
+/* ── Phase timeline ───────────────────────────────── */
+.timeline{margin:5mm 0;display:flex;flex-direction:column;gap:3mm}
+.phase{display:flex;gap:4mm;align-items:flex-start}
+.phase-dot{
+  flex-shrink:0;width:9mm;height:9mm;
+  background:var(--g);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--S);font-size:7.5pt;font-weight:700;color:#FFF;
+  margin-top:0.5mm;
+}
+.phase-line{flex:1;border-left:2px solid rgba(14,90,79,.15);
+  padding-left:4mm;margin-left:-22mm;padding-top:0}
+.phase-body{flex:1}
+.phase-body h4{font-family:var(--F);font-size:11pt;color:var(--g);margin-bottom:1mm}
+.phase-body .ph-meta{font-size:7.5pt;color:var(--gold);font-weight:600;
+  letter-spacing:.06em;margin-bottom:2mm}
+.phase-body p{font-size:8.5pt;color:var(--ink3);line-height:1.6}
+.phase-body ul{padding-left:4mm;margin-top:1mm}
+.phase-body ul li{font-size:8pt;color:var(--ink3);padding:0.6mm 0}
+.phase-body ul li::marker{color:var(--gold)}
+
+/* ── Two-col layout ───────────────────────────────── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin:5mm 0}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin:5mm 0}
+
+/* ── Highlight box ────────────────────────────────── */
+.hbox{
+  background:rgba(212,169,79,.07);border:1px solid rgba(212,169,79,.25);
+  border-left:3px solid var(--gold);border-radius:0 5px 5px 0;
+  padding:4mm 5mm;margin:4mm 0;
+}
+.hbox p{font-size:9pt;color:var(--ink2)}
+.hbox strong{color:var(--g)}
+
+.gbox{
+  background:rgba(14,90,79,.05);border:1px solid rgba(14,90,79,.15);
+  border-left:3px solid var(--g);border-radius:0 5px 5px 0;
+  padding:4mm 5mm;margin:4mm 0;
+}
+.gbox p{font-size:9pt;color:var(--ink2)}
+
+/* ── Risk matrix ──────────────────────────────────── */
+.risk-row{display:flex;gap:0;border-bottom:1px solid var(--paper3)}
+.risk-row:last-child{border-bottom:none}
+.risk-row .risk-name{
+  width:30%;padding:2.5mm 3mm;font-size:8.5pt;font-weight:600;color:var(--ink);
+  border-right:1px solid var(--paper3);
+}
+.risk-row .risk-like,.risk-row .risk-impact{
+  width:15%;padding:2.5mm 3mm;font-size:8pt;
+  text-align:center;border-right:1px solid var(--paper3);
+}
+.risk-row .risk-mit{
+  flex:1;padding:2.5mm 3mm;font-size:8pt;color:var(--ink3);line-height:1.5
+}
+.risk-header{background:rgba(14,90,79,.05);font-size:7.5pt;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--g)}
+.risk-wrap{border:1px solid var(--paper3);border-radius:5px;overflow:hidden;margin:4mm 0}
+
+/* ── Info list ────────────────────────────────────── */
+.info-list{display:flex;flex-direction:column;gap:2mm;margin:3mm 0}
+.info-item{display:flex;gap:3mm;align-items:flex-start}
+.info-item .dot{
+  flex-shrink:0;width:5mm;height:5mm;border-radius:50%;
+  background:linear-gradient(135deg,var(--g),var(--gl));
+  display:flex;align-items:center;justify-content:center;
+  font-size:7pt;color:#FFF;font-weight:700;margin-top:.5mm;
+}
+.info-item p{font-size:8.5pt;color:var(--ink2);line-height:1.65}
+
+/* ── Footer band ──────────────────────────────────── */
+.page-footer{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:3mm 16mm;border-top:1px solid var(--paper3);
+  background:var(--paper2);
+}
+.pf-brand{font-family:var(--F);font-size:8pt;font-style:italic;color:var(--sagedim)}
+.pf-conf{font-size:7pt;letter-spacing:.08em;color:var(--sagedim);text-transform:uppercase}
+.pf-page{font-size:7.5pt;font-weight:600;color:var(--ink3)}
+
+/* ── Section divider ──────────────────────────────── */
+.sdiv{height:1px;background:linear-gradient(90deg,var(--gold) 0%,rgba(212,169,79,.1) 100%);
+  margin:6mm 0}
+
+/* ── Callout strip ────────────────────────────────── */
+.cstrip{
+  display:flex;align-items:center;gap:3mm;
+  background:linear-gradient(90deg,rgba(14,90,79,.08),rgba(14,90,79,.02));
+  border-radius:5px;padding:3mm 4mm;margin:4mm 0;
+  border:1px solid rgba(14,90,79,.1);
+}
+.cstrip .ci{font-size:14pt;flex-shrink:0}
+.cstrip p{font-size:8.5pt;color:var(--ink2);line-height:1.55}
+
+/* ── Print ────────────────────────────────────────── */
+@media print{
+  html{background:none}
+  .pages{padding:0;gap:0}
+  .page{box-shadow:none;page-break-after:always}
+  .page:last-child{page-break-after:auto}
+  @page{size:A4;margin:0}
+}
+@media screen and (max-width:800px){
+  .pages{padding:16px 0}
+  .page{width:100%;border-radius:0}
+  .feat-grid,.two-col,.three-col{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="pages">
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 1 — COVER
+     ══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="cover">
+    <div class="cover-top">
+      <div class="cover-eyebrow">Comprehensive Strategy Document</div>
+      <div class="cover-rule"></div>
+      <h1>Her<em>Bank</em></h1>
+      <div class="cover-sub">Sri Lanka's First Women-Focused Digital Bank</div>
+      <p class="cover-tagline">A full-spectrum strategy for building a regulatory-compliant, community-powered neobank addressing the $2.5B+ female financial inclusion gap in Sri Lanka — and beyond.</p>
+    </div>
+
+    <div>
+      <div class="cover-stats">
+        <div class="cs"><div class="v">52%</div><div class="d">of Sri Lankan women unbanked or underbanked</div></div>
+        <div class="cs"><div class="v">$2.5B+</div><div class="d">unmet SME credit gap for women</div></div>
+        <div class="cs"><div class="v">11.2M</div><div class="d">women in the total addressable market</div></div>
+        <div class="cs"><div class="v">3×</div><div class="d">higher LTV vs. general banking segments</div></div>
+      </div>
+      <div class="cover-footer">
+        <div class="cf-left">Version 1.0 &nbsp;·&nbsp; April 2026 &nbsp;·&nbsp; Prepared by Strategy Team</div>
+        <div class="cf-right">Confidential — Not for distribution</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 2 — EXECUTIVE SUMMARY + MARKET CONTEXT
+     ══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+
+    <div class="sec-header">
+      <span class="sec-num">01</span>
+      <span class="sec-label">Executive Summary</span>
+    </div>
+    <div class="sec-title">The opportunity is now.<br>The strategy is clear.</div>
+
+    <p class="lead">HerBank is a digital-first neobank designed exclusively for women in Sri Lanka, leveraging the CBSL FinTech Regulatory Sandbox to launch with a licensed banking partner. By combining cloud-native technology with deep cultural understanding of women's financial behaviors, HerBank addresses the critical gap in female financial inclusion while building a defensible, scalable business.</p>
+
+    <div class="three-col">
+      <div class="feat-card">
+        <div class="fc-icon">◎</div>
+        <h4>The Opportunity</h4>
+        <p>52% of Sri Lankan women are unbanked or underbanked. No dedicated women-focused digital banking platform exists in South Asia.</p>
+      </div>
+      <div class="feat-card">
+        <div class="fc-icon">◈</div>
+        <h4>The Model</h4>
+        <p>Build the customer experience and product innovation layer. Partner with an established licensed bank for regulatory infrastructure and payment rails.</p>
+      </div>
+      <div class="feat-card">
+        <div class="fc-icon">◆</div>
+        <h4>The Outcome</h4>
+        <p>50,000 active customers within 24 months of launch, with a clear path to independent licensing or strategic acquisition.</p>
+      </div>
+    </div>
+
+    <div class="sdiv"></div>
+
+    <div class="sec-header">
+      <span class="sec-num">02</span>
+      <span class="sec-label">Market Analysis</span>
+    </div>
+    <div class="sec-title">A decade of momentum.<br>Zero dedicated solutions.</div>
+
+    <div class="two-col">
+      <div>
+        <div class="tbl-wrap">
+          <div class="tbl-title">Global Women's Financial Inclusion — Trend</div>
+          <table>
+            <thead><tr><th>Metric</th><th>2014</th><th>2024</th><th>Growth</th></tr></thead>
+            <tbody>
+              <tr><td>Women with formal accounts (LMICs)</td><td>46%</td><td>74%</td><td><span class="badge-g">+61%</span></td></tr>
+              <tr><td>Women making digital payments</td><td>30%</td><td>58%</td><td><span class="badge-g">+93%</span></td></tr>
+              <tr><td>Women borrowing formally</td><td>14%</td><td>22%</td><td><span class="badge-g">+57%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:7.5pt;color:var(--sagedim);margin-top:1.5mm">Source: Global Findex 2025, World Bank</p>
+      </div>
+      <div>
+        <div class="tbl-wrap">
+          <div class="tbl-title">Sri Lanka — Market Specifics</div>
+          <table>
+            <thead><tr><th>Factor</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Female population</td><td><strong>52% (11.2M women)</strong></td></tr>
+              <tr><td>Female labour force participation</td><td>35%</td></tr>
+              <tr><td>Mobile penetration</td><td><strong>96%</strong></td></tr>
+              <tr><td>Smartphone adoption</td><td>65%</td></tr>
+              <tr><td>Internet banking users</td><td>3.2M (+25% YoY)</td></tr>
+              <tr><td>Account penetration</td><td>45% — room to grow</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="hbox">
+      <p><strong>HerBank Advantage:</strong> First-mover in women-focused full-service digital banking with local payment integration and cultural alignment. No competitor — domestic or global — addresses this segment with a purpose-built platform.</p>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:4mm">
+      <div class="tbl-title">Competitive Landscape</div>
+      <table>
+        <thead><tr><th>Competitor</th><th>Type</th><th>Weakness vs. HerBank</th></tr></thead>
+        <tbody>
+          <tr><td><strong>eZ Cash</strong></td><td>Telco wallet (Dialog)</td><td>No interest-bearing accounts, no credit products, generic</td></tr>
+          <tr><td><strong>mCash</strong></td><td>Telco wallet (Mobitel)</td><td>Limited banking features, no women's focus</td></tr>
+          <tr><td><strong>FriMi</strong></td><td>Digital wallet (NTB)</td><td>Transaction-focused, no community features</td></tr>
+          <tr><td><strong>Q+ App</strong></td><td>Bank app (Commercial Bank)</td><td>Traditional UX, no women-specific products</td></tr>
+          <tr><td><strong>Revolut</strong></td><td>Global neobank</td><td>No local presence, no women's focus, no CEFTS integration</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <div class="pf-brand">HerBank</div>
+    <div class="pf-conf">Confidential Strategy Document</div>
+    <div class="pf-page">02</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 3 — REGULATORY STRATEGY + PARTNERSHIP
+     ══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+
+    <div class="sec-header">
+      <span class="sec-num">03</span>
+      <span class="sec-label">Regulatory Strategy</span>
+    </div>
+    <div class="sec-title">CBSL Sandbox — our<br>fastest path to market.</div>
+
+    <div class="pq">
+      <p>The CBSL sandbox provides temporary regulatory relaxations for testing innovative products in a live environment with real customers — offering a certificate of completion for graduation to full operations.</p>
+      <div class="attr">Central Bank of Sri Lanka — FinTech Regulatory Sandbox</div>
+    </div>
+
+    <div class="timeline">
+      <div class="phase">
+        <div class="phase-dot">1</div>
+        <div class="phase-body">
+          <div class="ph-meta">Months 1–2 &nbsp;·&nbsp; Pre-Application</div>
+          <h4>Formal CBSL Consultation</h4>
+          <ul>
+            <li>Formal consultation with CBSL FinTech Office</li>
+            <li>Partner bank Memorandum of Understanding (MOU)</li>
+            <li>Draft sandbox application with product scope defined</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-dot">2</div>
+        <div class="phase-body">
+          <div class="ph-meta">Month 3 &nbsp;·&nbsp; Formal Application</div>
+          <h4>Submission Package</h4>
+          <ul>
+            <li>Comprehensive business plan + technical architecture</li>
+            <li>Risk management and consumer protection measures</li>
+            <li>Testing parameters and success metrics defined</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-dot">3</div>
+        <div class="phase-body">
+          <div class="ph-meta">Months 3–4 &nbsp;·&nbsp; CBSL Evaluation</div>
+          <h4>Review & Conditional Approval</h4>
+          <ul>
+            <li>4–6 week review period + panel presentation</li>
+            <li>Conditional approval with specific requirements</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-dot">4</div>
+        <div class="phase-body">
+          <div class="ph-meta">Month 4 &nbsp;·&nbsp; Testing Agreement</div>
+          <h4>Sandbox Live</h4>
+          <ul>
+            <li>9-month testing period (extendable to 12 months)</li>
+            <li>Customer limits, transaction caps, reporting protocols set</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:5mm">
+      <div class="tbl-title">Regulatory Pathway Post-Sandbox</div>
+      <table>
+        <thead><tr><th>Pathway</th><th>Description</th><th>Timeline</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Option A</strong> — Continued Partnership</td><td>Extend partner bank arrangement, no independent licence</td><td>Immediate</td></tr>
+          <tr><td><strong>Option B</strong> — Restricted Licence</td><td>Apply for specialised digital banking licence</td><td>12–18 months</td></tr>
+          <tr><td><strong>Option C</strong> — Full Licence</td><td>Acquire or merge with licensed bank</td><td>24–36 months</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:8pt;color:var(--sagedim);margin:1.5mm 0 0">Recommended: Option A for scale, then Option B for independence at 100,000+ customers.</p>
+
+    <div class="sdiv"></div>
+
+    <div class="sec-header">
+      <span class="sec-num">04</span>
+      <span class="sec-label">Partnership Architecture</span>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="tbl-wrap">
+          <div class="tbl-title">Partner Bank Shortlist</div>
+          <table>
+            <thead><tr><th>Bank</th><th>Strengths</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Sampath Bank ★</strong></td><td>API banking leader, innovation-focused, tech-savvy culture</td></tr>
+              <tr><td>Commercial Bank</td><td>Largest private bank, Q+ app experience, extensive branches</td></tr>
+              <tr><td>Seylan Bank</td><td>Strong SME focus, growing digital presence</td></tr>
+              <tr><td>HNB</td><td>Rural reach, microfinance heritage</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:7.5pt;color:var(--sagedim);margin-top:1.5mm">★ Primary recommendation for technical integration speed and innovation culture</p>
+      </div>
+      <div>
+        <div class="tbl-wrap">
+          <div class="tbl-title">Commercial Terms Framework</div>
+          <table>
+            <thead><tr><th>Component</th><th>Structure</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue Share</td><td>70% HerBank / 30% Partner on NIM + fees</td></tr>
+              <tr><td>Per-Account Fee</td><td>Rs. 150/month per active account</td></tr>
+              <tr><td>Card Interchange</td><td>~1.5% net to HerBank</td></tr>
+              <tr><td>Partnership Term</td><td>3-year exclusive, renewable</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <div class="pf-brand">HerBank</div>
+    <div class="pf-conf">Confidential Strategy Document</div>
+    <div class="pf-page">03</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 4 — PRODUCT STRATEGY
+     ══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+
+    <div class="sec-header">
+      <span class="sec-num">05</span>
+      <span class="sec-label">Product Strategy</span>
+    </div>
+    <div class="sec-title">"Financial Confidence<br><em>Through Community."</em></div>
+
+    <div class="gbox">
+      <p>Women's financial behaviour differs in key ways: <strong>safety-first</strong> (security is the #1 digital adoption barrier), <strong>relationship-based</strong> (trust networks drive decisions), <strong>goal-oriented</strong> (savings tied to specific life events), and <strong>collaborative</strong> (women save and invest in groups more than individually).</p>
+    </div>
+
+    <div class="tbl-wrap">
+      <div class="tbl-title">Tier 1 — Foundation Products (Launch)</div>
+      <table>
+        <thead><tr><th>Product</th><th>Description</th><th>Women-Centric Design</th></tr></thead>
+        <tbody>
+          <tr><td><strong>HerAccount</strong></td><td>Zero-fee savings account with interest</td><td>Hidden balance option, biometric lock, emergency freeze</td></tr>
+          <tr><td><strong>HerGoals</strong></td><td>Goal-based savings pots</td><td>Visual progress, community celebration, flexible deadlines</td></tr>
+          <tr><td><strong>HerSend</strong></td><td>P2P transfers (CEFTS/JustPay)</td><td>Favourites list, scheduled transfers, safety confirmations</td></tr>
+          <tr><td><strong>HerPay</strong></td><td>QR payments (LANKAQR)</td><td>Merchant ratings, spending insights, budget alerts</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:3mm">
+      <div class="tbl-title">Tier 2 — Growth Products (Month 6–12)</div>
+      <table>
+        <thead><tr><th>Product</th><th>Description</th><th>Women-Centric Design</th></tr></thead>
+        <tbody>
+          <tr><td><strong>HerCircle</strong></td><td>Digital ROSCA (Rotating Savings)</td><td>Trusted group formation, automated rotation, social proof</td></tr>
+          <tr><td><strong>HerScore</strong></td><td>Alternative credit scoring</td><td>Mobile payment history, utility bills, group reputation</td></tr>
+          <tr><td><strong>HerLoan</strong></td><td>Micro-loans (Rs. 5K–50K)</td><td>Group guarantee option, grace periods, financial coaching</td></tr>
+          <tr><td><strong>HerProtect</strong></td><td>Micro-insurance</td><td>Health, life, crop coverage with simple claims</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:3mm">
+      <div class="tbl-title">Tier 3 — Prosperity Products (Year 2+)</div>
+      <table>
+        <thead><tr><th>Product</th><th>Description</th><th>Women-Centric Design</th></tr></thead>
+        <tbody>
+          <tr><td><strong>HerBusiness</strong></td><td>SME banking</td><td>Invoicing, inventory, female supplier network</td></tr>
+          <tr><td><strong>HerInvest</strong></td><td>Micro-investment</td><td>Low-risk options, educational content, peer comparison</td></tr>
+          <tr><td><strong>HerNetwork</strong></td><td>Financial community</td><td>Mentorship matching, business opportunities, events</td></tr>
+          <tr><td><strong>HerLegacy</strong></td><td>Estate planning</td><td>Simplified wills, beneficiary education, family accounts</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sdiv"></div>
+
+    <div class="two-col" style="margin-top:2mm">
+      <div>
+        <h4 style="font-family:var(--F);font-size:12pt;color:var(--g);margin-bottom:2mm">HerCircle — Flagship Product</h4>
+        <p style="font-size:8.5pt;color:var(--ink2);line-height:1.65">Digital transformation of the traditional <em>Seettu</em> (ROSCA) system used by Sri Lankan women for generations. Groups of 5–20 women form circles, each contributing a fixed monthly amount, with the rotating recipient receiving the lump sum each cycle.</p>
+        <ul style="padding-left:4mm;margin-top:2mm">
+          <li style="font-size:8pt;color:var(--ink3);padding:0.6mm 0">Smart contract logic for contribution tracking</li>
+          <li style="font-size:8pt;color:var(--ink3);padding:0.6mm 0">Escrow account with partner bank for security</li>
+          <li style="font-size:8pt;color:var(--ink3);padding:0.6mm 0">Social features: chat, reminders, celebrations</li>
+          <li style="font-size:8pt;color:var(--ink3);padding:0.6mm 0">Revenue: 1% platform fee per cycle</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-family:var(--F);font-size:12pt;color:var(--g);margin-bottom:2mm">HerScore — Proprietary Credit Engine</h4>
+        <p style="font-size:8.5pt;color:var(--ink2);line-height:1.65">Traditional scores exclude women who lack formal employment history, collateral assets, and banking relationships. HerScore uses alternative data to generate a 300–850 score.</p>
+        <div class="tbl-wrap" style="margin-top:2mm">
+          <table>
+            <thead><tr><th>Data Layer</th><th>Weight</th></tr></thead>
+            <tbody>
+              <tr><td>Payment behaviour</td><td><strong>30%</strong></td></tr>
+              <tr><td>HerCircle history</td><td><strong>25%</strong></td></tr>
+              <tr><td>App engagement</td><td><strong>20%</strong></td></tr>
+              <tr><td>Social signals</td><td>15%</td></tr>
+              <tr><td>External data (DRP)</td><td>10%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <div class="pf-brand">HerBank</div>
+    <div class="pf-conf">Confidential Strategy Document</div>
+    <div class="pf-page">04</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 5 — TECHNOLOGY + GO-TO-MARKET
+     ══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+
+    <div class="sec-header">
+      <span class="sec-num">06</span>
+      <span class="sec-label">Technology Stack</span>
+    </div>
+    <div class="sec-title">Cloud-native. API-first.<br>Mobile-led.</div>
+
+    <div class="three-col" style="margin-bottom:3mm">
+      <div class="feat-card">
+        <div class="fc-icon">☁</div>
+        <h4>Cloud-Native</h4>
+        <p>AWS Singapore / Mumbai for latency and data residency. 99.9% uptime SLA target.</p>
+      </div>
+      <div class="feat-card">
+        <div class="fc-icon">⬡</div>
+        <h4>Microservices</h4>
+        <p>Independent scaling of customer-facing vs. back-office. REST/GraphQL API-first integration.</p>
+      </div>
+      <div class="feat-card">
+        <div class="fc-icon">⊕</div>
+        <h4>Security-by-Design</h4>
+        <p>Biometric auth, AES-256 encryption, TLS 1.3, tokenization, HashiCorp Vault.</p>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <div class="tbl-title">Core Technology Stack</div>
+      <table>
+        <thead><tr><th>Layer</th><th>Technology</th><th>Rationale</th></tr></thead>
+        <tbody>
+          <tr><td>Frontend Mobile</td><td>React Native (in-house)</td><td>Single codebase iOS/Android, fast iteration</td></tr>
+          <tr><td>Core Banking (Phase 1)</td><td><strong>Mambu SaaS</strong></td><td>Pre-built compliance modules, CBSL familiarity — 3 months to launch</td></tr>
+          <tr><td>Core Banking (Phase 2)</td><td>Mambu + Custom Product Engine</td><td>Custom savings pots, community lending logic</td></tr>
+          <tr><td>HerScore Engine</td><td>Python + TensorFlow (in-house)</td><td>Proprietary credit scoring — defensible IP</td></tr>
+          <tr><td>Agent App</td><td>Flutter (in-house)</td><td>Lightweight, works on low-end devices</td></tr>
+          <tr><td>KYC/Identity</td><td>Jumio / Onfido</td><td>Video KYC, liveness detection — best-in-class</td></tr>
+          <tr><td>AML Monitoring</td><td>Hawk AI</td><td>70% false positive reduction vs. industry average</td></tr>
+          <tr><td>Data Warehouse</td><td>Snowflake / AWS Redshift</td><td>Analytics, ML training, regulatory reporting</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sdiv"></div>
+
+    <div class="sec-header">
+      <span class="sec-num">07</span>
+      <span class="sec-label">Go-To-Market Strategy</span>
+    </div>
+    <div class="sec-title">Community-powered.<br>Strategically distributed.</div>
+
+    <div class="tbl-wrap">
+      <div class="tbl-title">Target Customer Segments</div>
+      <table>
+        <thead><tr><th>Segment</th><th>Profile</th><th>Size</th><th>Channel</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Young Professionals</strong></td><td>25–35, urban, employed, smartphone-savvy</td><td>500K</td><td>Digital marketing, employer partnerships</td></tr>
+          <tr><td><strong>Micro-Entrepreneurs</strong></td><td>30–50, self-employed, market vendors</td><td>1.2M</td><td>Agent network, trade associations</td></tr>
+          <tr><td><strong>Rural Savers</strong></td><td>35–55, agricultural households, remittance recipients</td><td>2M</td><td>Agent network, community leaders</td></tr>
+          <tr><td><strong>Students</strong></td><td>18–24, first bank account</td><td>300K</td><td>Campus ambassadors, education partnerships</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col" style="margin-top:4mm">
+      <div>
+        <h4 style="font-family:var(--F);font-size:11pt;color:var(--g);margin-bottom:2mm">Agent Network Strategy</h4>
+        <p style="font-size:8.5pt;color:var(--ink3);margin-bottom:2mm">40% of Sri Lankan women prefer face-to-face financial interactions. Agents bridge digital and physical worlds.</p>
+        <div class="info-list">
+          <div class="info-item"><div class="dot">◎</div><p><strong>Profile:</strong> Female, 25–45, local community respect, smartphone owner, existing micro-entrepreneur</p></div>
+          <div class="info-item"><div class="dot">◎</div><p><strong>Economics:</strong> Rs. 200 per new account · 0.5% on deposits/withdrawals · Rs. 5,000 monthly bonus at 20+ accounts</p></div>
+          <div class="info-item"><div class="dot">◎</div><p><strong>Tools:</strong> Dedicated HerBank Agent App (Flutter) · USSD backup for low-connectivity areas</p></div>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-family:var(--F);font-size:11pt;color:var(--g);margin-bottom:2mm">Brand Positioning</h4>
+        <div class="hbox" style="margin-bottom:2mm">
+          <p><strong>Brand Promise:</strong> "Banking that understands you"</p>
+        </div>
+        <div class="info-list">
+          <div class="info-item"><div class="dot">◆</div><p>"Your money, your rules" — control and safety</p></div>
+          <div class="info-item"><div class="dot">◆</div><p>"Grow together" — community and support</p></div>
+          <div class="info-item"><div class="dot">◆</div><p>"Built for her, by her" — representation and trust</p></div>
+        </div>
+        <div class="cstrip" style="margin-top:3mm">
+          <div class="ci">🎨</div>
+          <p><strong>Visual Identity:</strong> Warm coral + sage green + cream · Diverse Sri Lankan women in real settings · Empowering, jargon-free tone in Sinhala / Tamil / English</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <div class="pf-brand">HerBank</div>
+    <div class="pf-conf">Confidential Strategy Document</div>
+    <div class="pf-page">05</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 6 — FINANCIAL MODEL + ROADMAP
+     ══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+
+    <div class="sec-header">
+      <span class="sec-num">08</span>
+      <span class="sec-label">Financial Model &amp; Capital Requirements</span>
+    </div>
+    <div class="sec-title">$22M to 200,000 customers<br>and operational profitability.</div>
+
+    <div class="two-col">
+      <div>
+        <div class="tbl-wrap">
+          <div class="tbl-title">Capital Raise Schedule</div>
+          <table>
+            <thead><tr><th>Phase</th><th>Timeline</th><th>Amount</th><th>Milestone</th></tr></thead>
+            <tbody>
+              <tr><td>Pre-Seed</td><td>Months 1–6</td><td><strong>$500K</strong></td><td>Partner MOU signed</td></tr>
+              <tr><td>Seed</td><td>Months 6–12</td><td><strong>$1.5M</strong></td><td>Sandbox graduation</td></tr>
+              <tr><td>Series A</td><td>Months 12–24</td><td><strong>$5M</strong></td><td>50,000 customers</td></tr>
+              <tr><td>Series B</td><td>Years 3–4</td><td><strong>$15M</strong></td><td>Market leadership</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="tbl-wrap">
+          <div class="tbl-title">Revenue Mix by Year</div>
+          <table>
+            <thead><tr><th>Stream</th><th>Y1</th><th>Y2</th><th>Y3</th></tr></thead>
+            <tbody>
+              <tr><td>Net interest margin</td><td>15%</td><td>35%</td><td><strong>40%</strong></td></tr>
+              <tr><td>Interchange fees</td><td>40%</td><td>30%</td><td>25%</td></tr>
+              <tr><td>HerCircle fees</td><td>10%</td><td>15%</td><td>15%</td></tr>
+              <tr><td>HerLoan interest</td><td>0%</td><td>15%</td><td><strong>15%</strong></td></tr>
+              <tr><td>Premium subscriptions</td><td>5%</td><td>3%</td><td>3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-row" style="margin-top:3mm">
+      <div class="kpi"><div class="kv">5,000</div><div class="kl">Customers — Sandbox graduation (Year 1)</div></div>
+      <div class="kpi gold"><div class="kv">50,000</div><div class="kl">Customers — Series A milestone (Year 2)</div></div>
+      <div class="kpi"><div class="kv">200,000</div><div class="kv" style="font-size:12pt"></div><div class="kl">Customers — operational profitability (Year 4)</div></div>
+      <div class="kpi gold"><div class="kv">Year 3</div><div class="kl">EBITDA turns positive as lending and usage scales</div></div>
+    </div>
+
+    <div class="sdiv"></div>
+
+    <div class="sec-header">
+      <span class="sec-num">09</span>
+      <span class="sec-label">Implementation Roadmap</span>
+    </div>
+
+    <div class="timeline">
+      <div class="phase">
+        <div class="phase-dot" style="background:var(--goldd)">0</div>
+        <div class="phase-body">
+          <div class="ph-meta">Months 1–6 &nbsp;·&nbsp; Funding: $500K pre-seed &nbsp;·&nbsp; Team: 15 FTE</div>
+          <h4>Phase 0 — Foundation</h4>
+          <p>Incorporate, hire core team (CTO, Head of Product, 3 engineers). CBSL pre-meeting. Partner bank MOU. Technical architecture design.</p>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-dot">1</div>
+        <div class="phase-body">
+          <div class="ph-meta">Months 6–15 &nbsp;·&nbsp; Funding: $1.5M seed &nbsp;·&nbsp; Target: 5,000 customers</div>
+          <h4>Phase 1 — Sandbox</h4>
+          <p>Soft launch with women's groups and university pilots. HerCircle beta. Agent pilot (5 agents). Sandbox graduation certificate.</p>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-dot">2</div>
+        <div class="phase-body">
+          <div class="ph-meta">Months 15–24 &nbsp;·&nbsp; Funding: $5M Series A &nbsp;·&nbsp; Target: 50,000 customers</div>
+          <h4>Phase 2 — National Launch</h4>
+          <p>PR campaign · 100 agents across 10 districts · HerLoan launch · Employer salary account partnerships · Garment factory rollout · Break-even on unit economics.</p>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-dot" style="background:var(--goldd)">3</div>
+        <div class="phase-body">
+          <div class="ph-meta">Years 3–4 &nbsp;·&nbsp; Funding: $15M Series B &nbsp;·&nbsp; Target: 200,000 customers</div>
+          <h4>Phase 3 — Scale &amp; Dominance</h4>
+          <p>Northern/Eastern expansion · HerBusiness launch · Rs. 50M+ lending book · Licence application · Strategic exit options: acquisition, merger, or IPO.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <div class="pf-brand">HerBank</div>
+    <div class="pf-conf">Confidential Strategy Document</div>
+    <div class="pf-page">06</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     PAGE 7 — RISK + METRICS + CONCLUSION
+     ══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+
+    <div class="sec-header">
+      <span class="sec-num">10</span>
+      <span class="sec-label">Risk Analysis &amp; Mitigation</span>
+    </div>
+    <div class="sec-title">Known risks.<br>Clear mitigations.</div>
+
+    <div class="risk-wrap">
+      <div class="risk-row risk-header">
+        <div class="risk-name" style="padding:2.5mm 3mm">Risk</div>
+        <div class="risk-like" style="padding:2.5mm 3mm">Likelihood</div>
+        <div class="risk-impact" style="padding:2.5mm 3mm">Impact</div>
+        <div class="risk-mit" style="padding:2.5mm 3mm">Mitigation</div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-name">Partner bank withdrawal</div>
+        <div class="risk-like"><span class="badge-g">Low</span></div>
+        <div class="risk-impact"><span class="badge-red">Critical</span></div>
+        <div class="risk-mit">Multi-bank relationships, data portability, contractual penalties</div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-name">Regulatory rejection</div>
+        <div class="risk-like"><span class="badge-g">Low</span></div>
+        <div class="risk-impact"><span class="badge-red">Critical</span></div>
+        <div class="risk-mit">Early CBSL engagement, conservative sandbox approach, local advisory board</div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-name">Competitor launch</div>
+        <div class="risk-like"><span class="badge-amber">Medium</span></div>
+        <div class="risk-impact"><span class="badge-amber">High</span></div>
+        <div class="risk-mit">Speed to market, brand building, network effects (HerCircle)</div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-name">Fraud / cyber attack</div>
+        <div class="risk-like"><span class="badge-amber">Medium</span></div>
+        <div class="risk-impact"><span class="badge-amber">High</span></div>
+        <div class="risk-mit">Behavioural biometrics, transaction limits, cyber insurance, incident response plan</div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-name">Adoption slower than forecast</div>
+        <div class="risk-like"><span class="badge-amber">Medium</span></div>
+        <div class="risk-impact"><span class="badge-amber">High</span></div>
+        <div class="risk-mit">Pivot to B2B2C, agent-heavy model, product simplification</div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-name">AML / compliance failure</div>
+        <div class="risk-like"><span class="badge-g">Low</span></div>
+        <div class="risk-impact"><span class="badge-red">Critical</span></div>
+        <div class="risk-mit">Best-in-class Hawk AI monitoring, regular audits, independent legal counsel</div>
+      </div>
+    </div>
+
+    <div class="sdiv"></div>
+
+    <div class="sec-header">
+      <span class="sec-num">11</span>
+      <span class="sec-label">Success Metrics &amp; 5-Year Vision</span>
+    </div>
+
+    <div class="tbl-wrap">
+      <div class="tbl-title">Business KPIs by Year</div>
+      <table>
+        <thead><tr><th>Category</th><th>Metric</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="2" style="font-weight:600;color:var(--g)">Growth</td><td>Active Customers</td><td>5,000</td><td>50,000</td><td><strong>150,000</strong></td></tr>
+          <tr><td>Deposits (Rs. M)</td><td>225</td><td>2,250</td><td><strong>6,750</strong></td></tr>
+          <tr><td rowspan="2" style="font-weight:600;color:var(--g)">Engagement</td><td>Monthly active rate</td><td>70%</td><td>75%</td><td>80%</td></tr>
+          <tr><td>Products per customer</td><td>1.5</td><td>2.5</td><td>3.5</td></tr>
+          <tr><td rowspan="2" style="font-weight:600;color:var(--g)">Financial</td><td>Revenue (Rs. M)</td><td>5</td><td>45</td><td>180</td></tr>
+          <tr><td>Net P&amp;L (Rs. M)</td><td style="color:#9B3030">(25)</td><td style="color:#9B3030">(40)</td><td style="color:var(--g)"><strong>(20) → +</strong></td></tr>
+          <tr><td rowspan="2" style="font-weight:600;color:var(--g)">Impact</td><td>First-time bankers</td><td>60%</td><td>50%</td><td>40%</td></tr>
+          <tr><td>Women entrepreneurs supported</td><td>500</td><td>5,000</td><td><strong>20,000</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="kpi-row" style="margin-top:5mm">
+      <div class="kpi"><div class="kv">300K</div><div class="kl">Active customers at Year 5 (2.7% of Sri Lankan women)</div></div>
+      <div class="kpi gold"><div class="kv">Rs. 15B</div><div class="kl">Target deposits ($50M equivalent)</div></div>
+      <div class="kpi"><div class="kv">50%</div><div class="kl">Target market share of women-focused digital banking</div></div>
+    </div>
+
+    <div class="pq" style="margin-top:5mm">
+      <p>HerBank represents a unique opportunity to build Sri Lanka's first women-focused digital bank. The "build your own, partner for compliance" model balances innovation speed with regulatory safety. Speed, partnership, product, trust, and impact — these are the five success factors that will define whether HerBank becomes a generational institution.</p>
+      <div class="attr">HerBank Strategy Team · Version 1.0 · April 2026</div>
+    </div>
+
+    <div class="hbox" style="margin-top:4mm">
+      <p><strong>Immediate Priorities:</strong> (1) Secure pre-seed funding ($500K) &nbsp;·&nbsp; (2) Initiate CBSL pre-application discussions &nbsp;·&nbsp; (3) Begin partner bank negotiations — Sampath primary, Commercial Bank backup &nbsp;·&nbsp; (4) Hire CTO and Head of Product</p>
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <div class="pf-brand">HerBank — First Women-Focused Digital Bank, Sri Lanka</div>
+    <div class="pf-conf">Confidential · Version 1.0 · April 2026</div>
+    <div class="pf-page">07</div>
+  </div>
+</div>
+
+</div><!-- /pages -->
+
+<!-- Print button -->
+<div style="position:fixed;bottom:24px;right:24px;display:flex;gap:10px;z-index:999">
+  <button onclick="window.print()" style="
+    background:linear-gradient(135deg,#0E5A4F,#1D7A6A);
+    color:#FFF;border:none;border-radius:8px;
+    padding:10px 20px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;
+    cursor:pointer;box-shadow:0 4px 20px rgba(14,90,79,.4);
+    letter-spacing:.04em;
+  ">⬇ Print / Save PDF</button>
+  <a href="index.html" style="
+    background:rgba(212,169,79,.15);border:1px solid rgba(212,169,79,.4);
+    color:#B8893A;border-radius:8px;
+    padding:10px 20px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;
+    cursor:pointer;text-decoration:none;display:flex;align-items:center;
+    box-shadow:0 4px 20px rgba(0,0,0,.1);
+  ">← Pitch Deck</a>
+</div>
+
+</body>
+</html>
